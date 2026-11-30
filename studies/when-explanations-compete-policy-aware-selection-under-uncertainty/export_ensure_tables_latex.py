@@ -579,26 +579,26 @@ def _iter_policy_ranking_validations(
     cal_size: int,
 ):
     """Yield ranking_validation blocks across datasets, settings and modes."""
-    for _, ds_result in results.get("results", {}).items():
+    for ds_name, ds_result in results.get("results", {}).items():
         if _is_skipped(ds_result):
             continue
 
-        settings: list[dict[str, Any]] = []
+        settings: list[tuple[str, dict[str, Any]]] = []
 
         if task in {"binary", "multiclass"}:
-            settings.append(ds_result)
+            settings.append(("none", ds_result))
 
         elif task == "regression":
             plain = ds_result.get("plain")
             if plain:
-                settings.append(plain)
+                settings.append(("plain", plain))
 
             for key in ("p25", "p50", "p75"):
                 prob = ds_result.get("probabilistic", {}).get(key)
                 if prob:
-                    settings.append(prob)
+                    settings.append((key, prob))
 
-        for setting in settings:
+        for setting_name, setting in settings:
             by_cal = setting.get("by_calibration_size", {})
             if int(cal_size) not in by_cal:
                 continue
@@ -610,7 +610,22 @@ def _iter_policy_ranking_validations(
                     .get("ranking_validation")
                 )
                 if rv:
-                    yield rv
+                    yield (task, ds_name, int(cal_size), setting_name, mode), rv
+
+
+def collect_policy_ranking_validations(inputs: Iterable[tuple[str, dict[str, Any]]],
+                                       cal_size: int | None = None) -> list[dict[str, Any]]:
+    """Collect each task/dataset/calibration/threshold/mode block once."""
+    collected: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, int, str, str]] = set()
+    for task, results in inputs:
+        size = int(cal_size if cal_size is not None else results.get("config", {}).get("calibration_sizes", [100])[0])
+        for key, validation in _iter_policy_ranking_validations(results, task=task, cal_size=size):
+            if key in seen:
+                raise ValueError(f"Duplicate policy result key: {key}")
+            seen.add(key)
+            collected.append(validation)
+    return collected
 
 
 def build_master_policy_disagreement_table(
@@ -721,12 +736,13 @@ def main() -> None:
     reg_p75_pc_single: pd.DataFrame | None = None
     reg_p75_pc_conj: pd.DataFrame | None = None
 
-    policy_ranking_validations: list[dict[str, Any]] = [] # Collect for master policy disagreement table
+    loaded_results: dict[str, dict[str, Any]] = {}
 
     # Binary
     binary_path = Path(args.binary)
     if binary_path.exists():
         binary = load_pickle(binary_path)
+        loaded_results["binary"] = binary
         per_ds_tables: dict[str, pd.DataFrame] = {}
         for ds_name, ds_result in binary["results"].items():
             if _is_skipped(ds_result):
@@ -770,21 +786,7 @@ def main() -> None:
             binary, cal_size=cal_size, mode="explore", show_std=show_std
         )
 
-        policy_ranking_validations.extend(
-            _iter_policy_ranking_validations(
-                binary,
-            task="binary",
-            cal_size=cal_size,
-            )
-        )
 
-        policy_ranking_validations.extend(
-            _iter_policy_ranking_validations(
-                binary,
-                task="binary",
-                cal_size=cal_size,
-            )
-        )
 
         write_table(
             rv_single,
@@ -805,13 +807,6 @@ def main() -> None:
             binary, cal_size=cal_size, mode="conjugate", show_std=show_std
         )
 
-        policy_ranking_validations.extend(
-            _iter_policy_ranking_validations(
-                binary,
-            task="binary",
-            cal_size=cal_size,
-            )
-        )
 
         write_table(
             rv_conj,
@@ -832,6 +827,7 @@ def main() -> None:
     multi_path = Path(args.multiclass)
     if multi_path.exists():
         multi = load_pickle(multi_path)
+        loaded_results["multiclass"] = multi
         per_ds_tables = {}
         for ds_name, ds_result in multi["results"].items():
             if _is_skipped(ds_result):
@@ -853,13 +849,6 @@ def main() -> None:
             per_ds_tables, show_std=show_std
         )
 
-        policy_ranking_validations.extend(
-            _iter_policy_ranking_validations(
-                multi,
-                task="multiclass",
-                cal_size=cal_size,
-            )
-        )
 
         write_table(
             multiclass_agg,
@@ -876,13 +865,6 @@ def main() -> None:
             multi["results"], include_classes=True
         )
 
-        policy_ranking_validations.extend(
-            _iter_policy_ranking_validations(
-                multi,
-                task="multiclass",
-                cal_size=cal_size,
-            )
-        )
 
         write_table(
             ds_list,
@@ -916,13 +898,6 @@ def main() -> None:
         rv_conj = build_ranking_validation_table(
             multi, cal_size=cal_size, mode="conjugate", show_std=show_std
         )
-        policy_ranking_validations.extend(
-            _iter_policy_ranking_validations(
-                multi,
-                task="multiclass",
-                cal_size=cal_size,
-            )
-        )
 
         write_table(
             rv_conj,
@@ -943,6 +918,7 @@ def main() -> None:
     reg_path = Path(args.regression)
     if reg_path.exists():
         reg = load_pickle(reg_path)
+        loaded_results["regression"] = reg
 
         # Plain regression
         per_ds_tables_plain: dict[str, pd.DataFrame] = {}
@@ -954,13 +930,6 @@ def main() -> None:
             )
             per_ds_tables_plain[ds_name] = table
 
-            policy_ranking_validations.extend(
-                _iter_policy_ranking_validations(
-                    reg,
-                    task="regression",
-                    cal_size=cal_size,
-                )
-            )
             write_table(
                 table,
                 out_dir
@@ -976,13 +945,6 @@ def main() -> None:
             per_ds_tables_plain, show_std=show_std
         )
 
-        policy_ranking_validations.extend(
-            _iter_policy_ranking_validations(
-                reg,
-                task="regression",
-                cal_size=cal_size,
-            )
-        )
 
         write_table(
             reg_plain_agg,
@@ -1132,15 +1094,15 @@ def main() -> None:
         label="tab:ensure_master_pareto",
     )
 
+    policy_ranking_validations = collect_policy_ranking_validations(loaded_results.items(), cal_size=cal_size)
     policy_disagreement = build_master_policy_disagreement_table(
-    policy_ranking_validations,
-    show_std=show_std,
+        policy_ranking_validations, show_std=show_std
     )
     write_table(
         policy_disagreement,
-        out_dir / "ensure_policy_disagreement.tex",
+        out_dir / "supplement_policy_disagreement.tex",
         caption=(
-            "Policy disagreement of top-ranked candidates across tasks and modes. "
+            "Supplementary first-maximizer policy comparison across tasks and modes. "
             "Disagree reports the share of instances where two policies select "
             "different top-1 candidates. Median |dP| and median |dU| are computed "
             "only over changed selections."

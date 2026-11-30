@@ -17,7 +17,6 @@ from pathlib import Path
 
 import numpy as np
 from calibrated_explanations import WrapCalibratedExplainer
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
 from common_ensure import (
@@ -33,6 +32,7 @@ from common_ensure import (
     _safe_test_size,
 )
 from datasets_ensure import MULTICLASS_DATASETS, load_multiclass_dataset
+from models_ensure import make_estimator, model_details
 
 
 def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
@@ -68,7 +68,7 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
         stratify=y_train,
     )
 
-    model = WrapCalibratedExplainer(RandomForestClassifier(random_state=config.random_state))
+    model = WrapCalibratedExplainer(make_estimator("multiclass", config.model_family, config.random_state))
     model.fit(X_prop_train, y_prop_train)
 
     n_classes = int(len(np.unique(y_train)))
@@ -84,12 +84,14 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
     dataset_results: dict = {
         "meta": {
             "name": ds.name,
+            "source_path": ds.source_path,
             "n_samples": n_samples,
             "n_features": int(ds.X.shape[1]),
             "n_classes": int(len(np.unique(ds.y))),
             "test_size": int(test_size),
             "calibration_pool_size": int(len(x_cal_pool)),
             "effective_calibration_sizes": effective_cal_sizes,
+            "model": model_details("multiclass", config.model_family, config.random_state),
         },
         "by_calibration_size": {},
     }
@@ -155,8 +157,13 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
                 )
             )
 
+        for i, record in enumerate(explore_validations):
+            record["case_index"] = i
+        for i, record in enumerate(conj_validations):
+            record["case_index"] = i
         dataset_results["by_calibration_size"][int(cal_size)] = {
             "explore": {
+                "cases": explore_validations,
                 "counts_mean": mean_counts(explore_counts),
                 "time_mean_seconds": float(explore_total_time / max(1, len(explanations))),
                 "ranking_validation": summarize_ranking_validation(
@@ -164,6 +171,7 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
                 ),
             },
             "conjugate": {
+                "cases": conj_validations,
                 "counts_mean": mean_counts(conj_counts),
                 "time_mean_seconds": float(np.mean(conj_add_times)) if conj_add_times else 0.0,
                 "ranking_validation": summarize_ranking_validation(

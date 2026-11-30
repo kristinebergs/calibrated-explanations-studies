@@ -85,6 +85,7 @@ class LoadedDataset:
     categorical_features: list[int]
     name: str
     task: Literal["binary", "multiclass", "regression"]
+    source_path: str
 
 
 def infer_categorical_features(X_df: pd.DataFrame, max_unique: int = 10) -> list[int]:
@@ -125,6 +126,7 @@ def load_binary_dataset(name: str) -> LoadedDataset:
         categorical_features=categorical,
         name=name,
         task="binary",
+        source_path=file_path.relative_to(REPO_ROOT).as_posix(),
     )
 
 
@@ -153,6 +155,7 @@ def load_multiclass_dataset(name: str) -> LoadedDataset:
         categorical_features=categorical,
         name=name,
         task="multiclass",
+        source_path=file_path.relative_to(REPO_ROOT).as_posix(),
     )
 
 
@@ -200,7 +203,9 @@ def load_regression_dataset(name: str) -> LoadedDataset:
         df = pd.read_csv(file_path, sep=",")
         target_col = "MEDV"
     else:
-        file_path = reg_dir / f"{name}.txt"
+        # Article Appendix B uses corrected names for two historical files.
+        file_stem = {"concrete": "concreate", "mortgage": "mortage"}.get(name, name)
+        file_path = reg_dir / f"{file_stem}.txt"
         df = pd.read_csv(file_path)
         target_col = "REGRESSION"
 
@@ -221,4 +226,5 @@ def load_regression_dataset(name: str) -> LoadedDataset:
         categorical_features=categorical,
         name=name,
         task="regression",
+        source_path=file_path.relative_to(REPO_ROOT).as_posix(),
     )
