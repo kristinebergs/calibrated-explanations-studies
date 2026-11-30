@@ -12,6 +12,8 @@ class EnsureRunConfig:
     test_size: int = 100
     calibration_sizes: tuple[int, ...] = (100, 300, 500)
     random_state: int = 42
+    model_family: str = "random_forest"
+    difficulty_kind: str = "forest_variance"
 
     # Conjunction controls
     n_top_features: int = 5
@@ -65,9 +67,54 @@ def _clean_float(value: Any) -> float | None:
         out = float(value)
     except (TypeError, ValueError):
         return None
-    if math.isnan(out):
+    if not math.isfinite(out):
         return None
     return out
+
+
+def _finite_float(value: Any) -> float | None:
+    value = _clean_float(value)
+    return value if value is not None and math.isfinite(value) else None
+
+
+def _first_finite(values: Any) -> float | None:
+    if isinstance(values, (list, tuple, np.ndarray, pd.Series)):
+        return _finite_float(values[0]) if len(values) else None
+    return _finite_float(values)
+
+
+def candidate_records(explanation: Any) -> dict[str, Any]:
+    """Save only the generator coordinates and type metadata needed for analyses."""
+    rules = explanation.get_rules() or {}
+    base_p = _first_finite(rules.get("base_predict"))
+    base_low = _first_finite(rules.get("base_predict_low"))
+    base_high = _first_finite(rules.get("base_predict_high"))
+    base_u = (
+        base_high - base_low
+        if base_high is not None and base_low is not None
+        else None
+    )
+    records: list[dict[str, Any]] = []
+    for i, prediction in enumerate(rules.get("predict", [])):
+        p = _finite_float(prediction)
+        low = _finite_float(rules["predict_low"][i])
+        high = _finite_float(rules["predict_high"][i])
+        records.append(
+            {
+                "candidate_index": i,
+                "prediction": p,
+                "low": low,
+                "high": high,
+                "uncertainty": high - low if low is not None and high is not None else None,
+                "rule": str(rules["rule"][i]),
+                "is_conjunctive": bool(rules.get("is_conjunctive", [False] * len(rules["predict"]))[i]),
+            }
+        )
+    return {
+        "base_prediction": base_p,
+        "base_uncertainty": base_u,
+        "candidates": records,
+    }
 
 
 def _min_max_scale(values: np.ndarray) -> np.ndarray:
@@ -83,7 +130,7 @@ def _min_max_scale(values: np.ndarray) -> np.ndarray:
     finite_values = values[finite_mask]
     min_value = float(np.min(finite_values))
     max_value = float(np.max(finite_values))
-    if np.isclose(max_value, min_value):
+    if max_value == min_value:
         scaled = np.zeros(values.shape, dtype=float)
         scaled[finite_mask] = 0.0
         return scaled
@@ -126,7 +173,7 @@ def _argmax_index(
             return None
 
     vals = score[idx]
-    valid = ~np.isnan(vals)
+    valid = np.isfinite(vals)
     if not np.any(valid):
         return None
 
@@ -416,9 +463,12 @@ def ranking_validation_for_instance(
     normalize: bool,
 ) -> dict[str, Any]:
     """Compute ranking validation and policy-disagreement stats for one instance."""
+    case = candidate_records(explanation)
+    case["normalize"] = bool(normalize)
     df = _rules_frame(explanation)
     if df.empty:
         return {
+            **case,
             "n_rules": 0,
             "per_w": {},
             "policy_disagreement": {},
@@ -445,7 +495,7 @@ def ranking_validation_for_instance(
         score = selection_score(prediction, uncertainty, w_float)
         score = np.asarray(score, dtype=float)
 
-        if score.size == 0 or np.all(np.isnan(score)):
+        if score.size == 0 or not np.any(np.isfinite(score)):
             continue
 
         pareto_indexes = _policy_pareto_indexes(
@@ -511,6 +561,7 @@ def ranking_validation_for_instance(
         )
 
     return {
+        **case,
         "n_rules": int(len(df)),
         "per_w": per_w,
         "policy_disagreement": policy_disagreement,

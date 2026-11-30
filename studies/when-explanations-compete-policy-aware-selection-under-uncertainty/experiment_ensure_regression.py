@@ -21,7 +21,6 @@ from pathlib import Path
 import numpy as np
 from calibrated_explanations import WrapCalibratedExplainer
 from crepes.extras import DifficultyEstimator
-from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
 
 from common_ensure import (
@@ -38,6 +37,7 @@ from common_ensure import (
     _safe_test_size,
 )
 from datasets_ensure import list_regression_datasets, load_regression_dataset
+from models_ensure import make_estimator, model_details
 
 
 def _run_one_setting(
@@ -54,18 +54,25 @@ def _run_one_setting(
     threshold: float | None,
     normalize_score: bool,
 ) -> dict:
-    model = WrapCalibratedExplainer(RandomForestRegressor(random_state=config.random_state))
+    model = WrapCalibratedExplainer(make_estimator("regression", config.model_family, config.random_state))
     model.fit(X_prop_train, y_prop_train)
 
     difficulty_estimator = None
     if threshold is None:
         # Plain regression needs a difficulty estimator for meaningful interval-width comparisons.
         # Fit once per dataset/setting and reuse across calibration sizes.
-        difficulty_estimator = DifficultyEstimator().fit(
-            X=X_prop_train,
-            learner=model.learner,
-            scaler=True,
-        )
+        if config.difficulty_kind == "forest_variance":
+            if config.model_family != "random_forest":
+                raise ValueError("forest_variance difficulty requires random_forest")
+            difficulty_estimator = DifficultyEstimator().fit(
+                X=X_prop_train, learner=model.learner, scaler=True
+            )
+        elif config.difficulty_kind == "knn":
+            difficulty_estimator = DifficultyEstimator().fit(
+                X=X_prop_train, k=25, scaler=True
+            )
+        else:
+            raise ValueError(f"Unknown difficulty kind: {config.difficulty_kind}")
 
     effective_cal_sizes = [s for s in config.calibration_sizes if s <= len(x_cal_pool)]
     if not effective_cal_sizes:
@@ -137,8 +144,13 @@ def _run_one_setting(
                 )
             )
 
+        for i, record in enumerate(explore_validations):
+            record["case_index"] = i
+        for i, record in enumerate(conj_validations):
+            record["case_index"] = i
         per_cal[int(cal_size)] = {
             "explore": {
+                "cases": explore_validations,
                 "counts_mean": mean_counts(explore_counts),
                 "time_mean_seconds": float(explore_total_time / max(1, len(explanations))),
                 "ranking_validation": summarize_ranking_validation(
@@ -146,6 +158,7 @@ def _run_one_setting(
                 ),
             },
             "conjugate": {
+                "cases": conj_validations,
                 "counts_mean": mean_counts(conj_counts),
                 "time_mean_seconds": float(np.mean(conj_add_times)) if conj_add_times else 0.0,
                 "ranking_validation": summarize_ranking_validation(
@@ -192,11 +205,14 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
     dataset_results: dict = {
         "meta": {
             "name": ds.name,
+            "source_path": ds.source_path,
             "n_samples": n_samples,
             "n_features": int(ds.X.shape[1]),
             "test_size": int(test_size),
             "calibration_pool_size": int(len(x_cal_pool)),
             "thresholds": thresholds,
+            "model": model_details("regression", config.model_family, config.random_state),
+            "difficulty_kind": config.difficulty_kind,
         },
         "plain": _run_one_setting(
             ds_name=ds.name,
