@@ -1,0 +1,24 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Candidate multiplicity (random forest, seed 42, calibration size 100). Total is the mean number of generated candidates per test case, averaged equally over datasets. Non-increasing candidates satisfy $U_j \le U_0$ (CE \texttt{ensured()}). Conjunctive mode includes two-feature conjunctions. Values are from the verified reference run.}
+\label{tab:multiplicity}
+\begin{tabular}{llrrr}
+\hline
+Task & Mode & Total & Non-increasing & Share (\%) \\
+\hline
+Binary & single & 18.13 & 6.48 & 35.8 \\
+Binary & conjunctive & 69.27 & 22.77 & 32.9 \\
+Multiclass & single & 22.16 & 10.05 & 45.3 \\
+Multiclass & conjunctive & 70.02 & 31.56 & 45.1 \\
+Regression 25th threshold & single & 11.82 & 5.65 & 47.8 \\
+Regression 25th threshold & conjunctive & 29.99 & 13.85 & 46.2 \\
+Regression 50th threshold & single & 11.68 & 5.73 & 49.1 \\
+Regression 50th threshold & conjunctive & 29.88 & 13.99 & 46.8 \\
+Regression 75th threshold & single & 12.04 & 5.95 & 49.4 \\
+Regression 75th threshold & conjunctive & 30.97 & 15.18 & 49.0 \\
+Plain regression & single & 13.43 & 4.34 & 32.3 \\
+Plain regression & conjunctive & 32.80 & 9.51 & 29.0 \\
+\hline
+\end{tabular}
+\end{table}

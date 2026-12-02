@@ -29,6 +29,8 @@ from common_ensure import (
     summarize_ranking_validation,
     timed_call,
     _safe_calibration_pool_size,
+    array_fingerprint,
+    calibration_pool_target,
     _safe_test_size,
 )
 from datasets_ensure import MULTICLASS_DATASETS, load_multiclass_dataset
@@ -57,7 +59,7 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
     n_classes = int(len(np.unique(y_train)))
     cal_pool_size = _safe_calibration_pool_size(
         len(x_train),
-        max(config.calibration_sizes),
+        calibration_pool_target(config),
         min_remaining=max(100, n_classes),
     )
     X_prop_train, x_cal_pool, y_prop_train, y_cal_pool = train_test_split(
@@ -90,6 +92,9 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
             "n_classes": int(len(np.unique(ds.y))),
             "test_size": int(test_size),
             "calibration_pool_size": int(len(x_cal_pool)),
+            "split_fingerprint": {"test": array_fingerprint(x_test, y_test),
+                                  "proper_train": array_fingerprint(X_prop_train, y_prop_train),
+                                  "calibration_pool": array_fingerprint(x_cal_pool, y_cal_pool)},
             "effective_calibration_sizes": effective_cal_sizes,
             "model": model_details("multiclass", config.model_family, config.random_state),
         },
@@ -162,6 +167,7 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
         for i, record in enumerate(conj_validations):
             record["case_index"] = i
         dataset_results["by_calibration_size"][int(cal_size)] = {
+            "calibration_fingerprint": array_fingerprint(x_cal, y_cal),
             "explore": {
                 "cases": explore_validations,
                 "counts_mean": mean_counts(explore_counts),

@@ -1,0 +1,48 @@
+{
+  "protocol": "usefulness/PROTOCOL.md",
+  "software_versions": {
+    "python": "3.11.9",
+    "calibrated-explanations": "0.11.3",
+    "numpy": "2.3.5",
+    "pandas": "3.0.0",
+    "scikit-learn": "1.8.0",
+    "crepes": "0.9.0",
+    "scipy": "1.17.1"
+  },
+  "replicates": 20,
+  "seeds": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004,
+    5005,
+    5006,
+    5007,
+    5008,
+    5009,
+    5010,
+    5011,
+    5012,
+    5013,
+    5014,
+    5015,
+    5016,
+    5017,
+    5018,
+    5019
+  ],
+  "calibration_sizes": [
+    100,
+    500
+  ],
+  "costs": [
+    0.3,
+    0.5,
+    0.7
+  ],
+  "primary_cost": 0.5,
+  "n_train": 1000,
+  "n_pool": 500,
+  "n_test": 100
+}

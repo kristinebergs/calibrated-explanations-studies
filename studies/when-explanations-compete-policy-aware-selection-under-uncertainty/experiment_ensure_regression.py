@@ -34,6 +34,8 @@ from common_ensure import (
     summarize_ranking_validation,
     timed_call,
     _safe_calibration_pool_size,
+    array_fingerprint,
+    calibration_pool_target,
     _safe_test_size,
 )
 from datasets_ensure import list_regression_datasets, load_regression_dataset
@@ -149,6 +151,7 @@ def _run_one_setting(
         for i, record in enumerate(conj_validations):
             record["case_index"] = i
         per_cal[int(cal_size)] = {
+            "calibration_fingerprint": array_fingerprint(x_cal, y_cal),
             "explore": {
                 "cases": explore_validations,
                 "counts_mean": mean_counts(explore_counts),
@@ -191,13 +194,31 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
         random_state=config.random_state,
     )
 
-    cal_pool_size = _safe_calibration_pool_size(len(x_train), max(config.calibration_sizes))
+    cal_pool_size = _safe_calibration_pool_size(len(x_train), calibration_pool_target(config))
     X_prop_train, x_cal_pool, y_prop_train, y_cal_pool = train_test_split(
         x_train,
         y_train,
         test_size=cal_pool_size,
         random_state=config.random_state,
     )
+
+    # CE calibration rejects missing values. Only California Housing has them
+    # (207 missing total_bedrooms). Impute with medians of the proper training
+    # split only, applied to all splits; datasets without missing values are
+    # untouched, so their results are unchanged.
+    imputation = None
+    if np.isnan(ds.X).any():
+        medians = np.nanmedian(X_prop_train, axis=0)
+        columns = np.where(np.isnan(ds.X).any(axis=0))[0]
+        missing = {"proper_train": int(np.isnan(X_prop_train).sum()),
+                   "calibration_pool": int(np.isnan(x_cal_pool).sum()),
+                   "test": int(np.isnan(x_test).sum())}
+        X_prop_train, x_cal_pool, x_test = (
+            np.where(np.isnan(a), medians, a) for a in (X_prop_train, x_cal_pool, x_test))
+        imputation = {"method": "median_proper_train",
+                      "features": [ds.feature_names[j] for j in columns],
+                      "medians": {ds.feature_names[j]: float(medians[j]) for j in columns},
+                      "n_missing_imputed": missing}
 
     # Thresholds are computed from non-test targets (train+cal pool), not from test.
     thresholds = compute_thresholds_from_non_test_targets(y_train, percentiles=(25, 50, 75))
@@ -210,9 +231,13 @@ def run_dataset(dataset_name: str, *, config: EnsureRunConfig) -> dict:
             "n_features": int(ds.X.shape[1]),
             "test_size": int(test_size),
             "calibration_pool_size": int(len(x_cal_pool)),
+            "split_fingerprint": {"test": array_fingerprint(x_test, y_test),
+                                  "proper_train": array_fingerprint(X_prop_train, y_prop_train),
+                                  "calibration_pool": array_fingerprint(x_cal_pool, y_cal_pool)},
             "thresholds": thresholds,
             "model": model_details("regression", config.model_family, config.random_state),
             "difficulty_kind": config.difficulty_kind,
+            "imputation": imputation,
         },
         "plain": _run_one_setting(
             ds_name=ds.name,

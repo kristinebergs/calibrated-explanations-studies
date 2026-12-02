@@ -14,6 +14,11 @@ class EnsureRunConfig:
     random_state: int = 42
     model_family: str = "random_forest"
     difficulty_kind: str = "forest_variance"
+    # Explicit calibration-pool size. None keeps the historical rule
+    # max(calibration_sizes). Fixing it (500 in the reviewer runner) makes the
+    # proper-training/calibration split, and therefore every calibration
+    # subsample, identical across model families and per-size result files.
+    calibration_pool_size: int | None = None
 
     # Conjunction controls
     n_top_features: int = 5
@@ -309,6 +314,27 @@ def _safe_test_size(n_samples: int, requested: int) -> int:
         return requested
     # Fall back to 20% when dataset is small.
     return max(1, n_samples // 5)
+
+
+def array_fingerprint(*arrays: Any) -> str:
+    """SHA-256 of array contents, used to verify identical splits across runs."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    for array in arrays:
+        values = np.ascontiguousarray(np.asarray(array))
+        digest.update(str(values.shape).encode())
+        digest.update(values.astype(float).tobytes() if values.dtype.kind in "biuf" else str(values.tolist()).encode())
+    return digest.hexdigest()[:16]
+
+
+def calibration_pool_target(config: EnsureRunConfig) -> int:
+    """Requested calibration-pool size (explicit, else the largest calibration size)."""
+    if config.calibration_pool_size is not None:
+        if int(config.calibration_pool_size) < max(config.calibration_sizes):
+            raise ValueError("calibration_pool_size must be at least the largest calibration size")
+        return int(config.calibration_pool_size)
+    return int(max(config.calibration_sizes)) if config.calibration_sizes else 100
 
 
 def _safe_calibration_pool_size(n_train: int, requested_max: int, *, min_remaining: int = 2) -> int:
@@ -727,7 +753,7 @@ def can_run_dataset(
 
     # After removing test, need calibration + minimum training samples
     remaining = n_samples - test_size
-    min_cal = max(config.calibration_sizes) if config.calibration_sizes else 100
+    min_cal = calibration_pool_target(config)
     min_train = max(100, int(n_classes)) if task in ("binary", "multiclass") and n_classes else 100
     min_needed = min_cal + min_train
 

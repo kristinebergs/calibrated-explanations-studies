@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Supplementary sensitivity (synthetic study, calibration size 100, single-feature mode). Top: conditional purpose success (\%) and absolute estimation error ($\times100$) of the article score on purpose-eligible sets as the confidence weight $|w|$ varies; no weight is selected from these results. Bottom: conditional success (\%) of the article score (AR, $|w|=0.5$) and L1/L2/L$_\infty$ ideal points under three normalisations; with front normalisation AR and L1 coincide in all 14,010 evaluated cases.}
+\label{tab:sensitivity}
+\begin{tabular}{lrrrrrr}
+\hline
+$|w|$ & 0 & 0.2 & 0.4 & 0.5 & 0.8 & 1 \\
+\hline
+Challenge success & 77.5 & 80.8 & 82.6 & 83.0 & 83.1 & 83.4 \\
+Challenge error & 12.8 & 12.3 & 11.8 & 11.8 & 11.6 & 11.6 \\
+Reinforcement success & 82.4 & 86.8 & 89.0 & 89.6 & 91.9 & 91.8 \\
+Reinforcement error & 10.6 & 9.7 & 9.2 & 8.9 & 8.8 & 8.9 \\
+\hline
+ & Raw & Eligible & Front & & & \\
+\hline
+Challenge AR & 83.0 & 81.5 & 81.9 & & & \\
+Challenge IP l1 & 83.0 & 81.5 & 81.9 & & & \\
+Challenge IP l2 & 83.0 & 81.4 & 81.7 & & & \\
+Challenge IP linf & 83.0 & 81.4 & 81.5 & & & \\
+Reinforcement AR & 89.6 & 89.1 & 90.0 & & & \\
+Reinforcement IP l1 & 89.4 & 89.0 & 90.0 & & & \\
+Reinforcement IP l2 & 89.5 & 89.0 & 89.5 & & & \\
+Reinforcement IP linf & 89.5 & 88.9 & 89.2 & & & \\
+\hline
+\end{tabular}
+\end{table}

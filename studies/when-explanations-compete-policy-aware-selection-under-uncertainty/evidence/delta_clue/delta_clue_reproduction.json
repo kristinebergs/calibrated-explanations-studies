@@ -1,0 +1,46 @@
+{
+  "manuscript_values": {
+    "cases_with_candidates_pct": 85.2,
+    "cases_with_multiple_pct": 84.8,
+    "mean_set_size": 16.08,
+    "wm05_vs_w05": 11.3,
+    "w0_vs_w1": 12.7
+  },
+  "recomputed": {
+    "cases_with_candidates_pct": 85.2,
+    "cases_with_multiple_pct": 84.8,
+    "mean_set_size": 16.08,
+    "wm05_vs_w05": 11.287695372342764,
+    "w0_vs_w1": 12.704627985322935
+  },
+  "reproduced": {
+    "cases_with_candidates_pct": true,
+    "cases_with_multiple_pct": true,
+    "mean_set_size": true,
+    "wm05_vs_w05": true,
+    "w0_vs_w1": true
+  },
+  "score_offset_by_weight": {
+    "-1.0": [
+      -1.0,
+      -1.0
+    ],
+    "-0.5": [
+      -0.5000000000000002,
+      -0.49999999999999983
+    ],
+    "0.0": [
+      -2.220446049250313e-16,
+      1.1102230246251565e-16
+    ],
+    "0.5": [
+      -3.3306690738754696e-16,
+      2.220446049250313e-16
+    ],
+    "1.0": [
+      0.0,
+      0.0
+    ]
+  },
+  "selected_entropy_below_factual_share": 1.0
+}

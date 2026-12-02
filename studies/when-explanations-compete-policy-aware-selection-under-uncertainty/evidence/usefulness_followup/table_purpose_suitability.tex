@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Explanatory-purpose suitability in the synthetic study (known data-generating process, 20 replicates, calibration size 100). Eligible sets follow the manuscript's types: counter-oriented (challenge), super-oriented (reinforcement) and potential (review). Success is judged by the oracle probability of the stated condition: crossing the factual decision boundary (challenge), exceeding the true factual probability on the factual side (reinforcement), or lying in $[0.4,0.6]$ (review). PO: purpose-matched prediction-only ($w=\pm1$; boundary proximity for review); AR: article signed ranking ($w=\pm0.5$; $w=0$ for review); IP: Stępka-inspired L1 ideal point; B0: minimum width. Cond.: success among returned explanations; Overall: successes over all cases (abstention counts as failure). The last two columns apply AR without eligibility. Exploratory; 95\% replicate-bootstrap intervals in the supplementary CSV files.}
+\label{tab:purpose-suitability}
+\begin{tabular}{llrrrrrrrr}
+\hline
+ & & & \multicolumn{4}{c}{Cond. success (\%), eligible set} & Overall (\%) & \multicolumn{2}{c}{AR, all candidates} \\
+Purpose & Mode & Empty (\%) & PO & AR & IP & B0 & AR & Cond. & Overall \\
+\hline
+Challenge & single & 24.7 & 83.4 & 83.0 & 81.9 & 77.5 & 62.5 & 65.8 & 65.8 \\
+Challenge & conj. & 7.7 & 92.4 & 91.4 & 86.3 & 80.7 & 84.5 & 85.7 & 85.7 \\
+Reinforcement & single & 8.7 & 91.8 & 89.6 & 90.0 & 82.4 & 81.8 & 83.5 & 83.5 \\
+Reinforcement & conj. & 7.6 & 92.7 & 89.7 & 88.0 & 78.9 & 82.9 & 84.4 & 84.4 \\
+Review & single & 43.4 & 37.9 & 37.9 & 37.5 & 37.9 & 21.7 & 17.5 & 17.5 \\
+Review & conj. & 22.5 & 43.0 & 43.3 & 42.7 & 43.3 & 33.6 & 17.6 & 17.6 \\
+\hline
+\end{tabular}
+\end{table}
