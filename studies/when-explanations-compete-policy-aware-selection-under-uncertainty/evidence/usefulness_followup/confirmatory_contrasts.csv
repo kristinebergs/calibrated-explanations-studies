@@ -1,3 +1,3 @@
 contrast,calibration_size,mode,purpose,metric,n_replicates,mean_difference,ci_low,ci_high,n_lower,n_higher,exploratory_estimate,confirmed
-AR|eligible - AR|all_valid,100,explore,challenge,conditional_success,10,0.1619594996786443,0.13239825822990517,0.19967856717498467,0,10,0.173,True
-purpose_ensured - purpose,100,explore,challenge,abs_error,10,0.0013836754974692986,-0.0009553427284263241,0.0038625110039547713,2,5,0.006,False
+AR|eligible - AR|all_valid,100,explore,challenge,conditional_success,10,0.1560642507947733,0.125572155685909,0.19545644386507047,0,10,0.173,True
+purpose_ensured - purpose,100,explore,challenge,abs_error,10,0.0022378985249471824,-0.0006402463023058863,0.005572033665271794,2,5,0.006,False

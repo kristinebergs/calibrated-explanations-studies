@@ -1,7 +1,6 @@
 """Scope of the CE 0.11.3 categorical-alternative indexing defect in the benchmark.
 
-``AlternativeExplanation.get_rules`` (CE 0.11.3, unchanged in the current
-development branch) removes the factual category from the list of category
+``AlternativeExplanation.get_rules`` (CE < 1.1.1; fixed in CE 1.1.1, issue #270) removes the factual category from the list of category
 values, then indexes the per-category predictions, which are computed for
 *all* categories, by the position in the reduced list. For a categorical
 feature with sorted calibration levels v_0..v_m and factual level v_j:
@@ -41,7 +40,9 @@ from datasets_ensure import load_binary_dataset, load_multiclass_dataset, load_r
 import run_reviewer_evidence as runner  # noqa: E402
 
 LOADERS = {"binary": load_binary_dataset, "multiclass": load_multiclass_dataset, "regression": load_regression_dataset}
-OUT = HERE / "evidence" / "all" / "ce_categorical_defect.csv"
+# The CE 0.11.3 benchmark units (see README, "CE versions").
+UNITS = HERE / "results" / "reviewer_0113" / "units"
+OUT = HERE / "evidence" / "ce-0.11.3" / "ce_categorical_defect.csv"
 
 
 def splits(task: str, ds, seed: int = 42, cal: int = 100):
@@ -63,7 +64,7 @@ def main() -> None:
     for unit in units:
         ds = LOADERS[unit.task](unit.dataset)
         x_test, y_test, x_cal, y_cal = splits(unit.task, ds)
-        with (HERE / "results" / "reviewer_full" / "units" / f"{unit.stem}.pkl").open("rb") as stream:
+        with (UNITS / f"{unit.stem}.pkl").open("rb") as stream:
             result = pickle.load(stream)
         data = result["results"][unit.dataset]
         if data["meta"]["split_fingerprint"]["test"] != array_fingerprint(x_test, y_test):

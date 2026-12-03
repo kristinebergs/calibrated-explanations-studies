@@ -30,7 +30,7 @@ import usefulness_experiment as ue  # noqa: E402
 from common_ensure import _min_max_scale, selection_score  # noqa: E402
 from oracle_alignment import aligned_path  # noqa: E402
 
-OUT = STUDY / "evidence" / "usefulness_followup"
+OUT = ue.EVIDENCE_ROOT / "usefulness_followup"
 PURPOSES = ("challenge", "reinforcement", "review")
 TAU = 0.5
 REVIEW_RADIUS = 0.1

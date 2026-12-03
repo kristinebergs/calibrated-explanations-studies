@@ -438,11 +438,11 @@ def main() -> None:
     args = parser.parse_args()
 
     name = "full" if args.full else "smoke"
-    out_dir = args.out_dir or HERE / "results" / f"reviewer_{name}"
+    out_dir = (args.out_dir or HERE / "results" / f"reviewer_{name}").resolve()
     # evidence/all is the authoritative published export of the full schedule.
     # Smoke runs and interim reference-only exports stay under results/ (ignored).
     if args.evidence_dir:
-        evidence_dir = args.evidence_dir
+        evidence_dir = args.evidence_dir.resolve()
     elif args.full and args.scope == "all":
         evidence_dir = HERE / "evidence" / "all"
     else:

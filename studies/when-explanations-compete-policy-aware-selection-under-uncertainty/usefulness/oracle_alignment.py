@@ -5,12 +5,13 @@ For every stored candidate of the 40 usefulness units this script
 1. refits the identical model and calibration state (same seed, splits and
    calibration subsample; the discretizer is initialised by one
    ``explore_alternatives`` call exactly as during generation);
-2. rebuilds the replacement points CE 0.11.3 actually evaluated:
+2. rebuilds the replacement points the installed CE actually evaluated:
    numeric region ``x_k < b`` / ``x_k > b`` -> the unique 25/50/75th
    percentiles of the calibration values of x_k in the region, where b is the
    exact factual bin boundary from ``rule_boundaries``; categorical
-   ``x_k = v`` -> v, except for single-feature rules where CE 0.11.3 reports
-   the prediction of another category (see ``ce_category``); conjunctions ->
+   ``x_k = v`` -> v, except for single-feature rules in CE < 1.1.1, which
+   report the prediction of another category (see ``ce_category``;
+   fixed in CE 1.1.1, #270); conjunctions ->
    the Cartesian product of the conjuncts' points;
 3. verifies that the calibrated P(y=1) averaged over those points reproduces
    the stored C_j (tolerance 1e-9) and that C_0 is the calibrated P(y=1) of the
@@ -47,13 +48,23 @@ for path in (str(STUDY), str(HERE)):
 
 import usefulness_experiment as ue  # noqa: E402
 
-ALIGNED_DIR = STUDY / "results" / "usefulness" / "aligned"
+ALIGNED_DIR = ue.RESULTS_ROOT / "aligned"
 TOLERANCE = 1e-9
 ALIGN_SCHEMA = 1
 
 
+def _ce_version() -> tuple[int, ...]:
+    from importlib.metadata import version
+
+    return tuple(int(part) for part in version("calibrated-explanations").split(".")[:3])
+
+
+# CE < 1.1.1 mislabels single-feature categorical alternatives (CE issue #270).
+CATEGORICAL_LABEL_SHIFT = _ce_version() < (1, 1, 1)
+
+
 def ce_category(feature_values: np.ndarray, factual: float, label: float) -> float:
-    """Category whose prediction CE 0.11.3 reports under a single-feature label.
+    """Category whose prediction CE < 1.1.1 reports under a single-feature label.
 
     ``AlternativeExplanation.get_rules`` removes the factual category from the
     list of values but indexes the per-category predictions (computed for all
@@ -78,7 +89,7 @@ def replacement_points(x: np.ndarray, rule: str, boundaries: np.ndarray, x_cal: 
             if op != "=":
                 raise ValueError(f"Non-equality categorical condition {rule!r}")
             used = value
-            if len(conjuncts) == 1:
+            if len(conjuncts) == 1 and CATEGORICAL_LABEL_SHIFT:
                 used = ce_category(feature_values[k], float(x[k]), value)
                 shifted = not np.isclose(used, value)
             sets.append((k, np.array([used])))

@@ -10,7 +10,7 @@ import numpy as np
 STUDY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(STUDY / "usefulness"))
-from common_ensure import EnsureRunConfig, calibration_pool_target  # noqa: E402
+from common_ensure import EnsureRunConfig, calibration_pool_target, conjunction_kwargs  # noqa: E402
 from feature_semantics import is_actionable, rule_features  # noqa: E402
 from reviewer_analysis import (  # noqa: E402
     GRID_WEIGHTS, _oriented_front, argmax_set, export_policy_grid, rank_coordinates,
@@ -125,6 +125,20 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(any("imputation" in p for p in runner.validate_result(result, unit, {})))
         result["results"]["housing"]["meta"]["imputation"] = {"method": "median_proper_train"}
         self.assertFalse(any("imputation" in p for p in runner.validate_result(result, unit, {})))
+
+
+class ConjunctionRankingTests(unittest.TestCase):
+    def test_protocol_ranking_requested_only_where_supported(self):
+        class Current:
+            def add_conjunctions(self, n_top_features=5, max_rule_size=2, *, rnk_metric=None, rnk_weight=0.5):
+                pass
+
+        class Legacy:
+            def add_conjunctions(self, n_top_features=5, max_rule_size=2, **kwargs):
+                pass
+
+        self.assertEqual(conjunction_kwargs(Current()), {"rnk_metric": "feature_weight"})
+        self.assertEqual(conjunction_kwargs(Legacy()), {})
 
 
 class OracleTests(unittest.TestCase):

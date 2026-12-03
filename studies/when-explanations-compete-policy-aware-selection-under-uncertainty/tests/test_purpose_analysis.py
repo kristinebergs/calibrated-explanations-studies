@@ -158,9 +158,18 @@ class OracleSemantics(unittest.TestCase):
         self.assertEqual(len(X), 3)
         self.assertTrue(np.all(X[:, 5] == 2.0))  # conjunctions use the stated category
         self.assertFalse(shifted)
-        X, shifted = oa.replacement_points(x, "x6 = 2.0", bounds, x_cal, fv, [25, 50, 75])
-        self.assertTrue(shifted)
-        self.assertEqual(X[0, 5], 1.0)
+        original = oa.CATEGORICAL_LABEL_SHIFT
+        try:
+            oa.CATEGORICAL_LABEL_SHIFT = True  # CE < 1.1.1 (issue #270)
+            X, shifted = oa.replacement_points(x, "x6 = 2.0", bounds, x_cal, fv, [25, 50, 75])
+            self.assertTrue(shifted)
+            self.assertEqual(X[0, 5], 1.0)
+            oa.CATEGORICAL_LABEL_SHIFT = False  # CE >= 1.1.1
+            X, shifted = oa.replacement_points(x, "x6 = 2.0", bounds, x_cal, fv, [25, 50, 75])
+            self.assertFalse(shifted)
+            self.assertEqual(X[0, 5], 2.0)
+        finally:
+            oa.CATEGORICAL_LABEL_SHIFT = original
         with self.assertRaises(ValueError):
             oa.replacement_points(x, "x1 < 2.40", bounds, x_cal, fv, [25, 50, 75])
 

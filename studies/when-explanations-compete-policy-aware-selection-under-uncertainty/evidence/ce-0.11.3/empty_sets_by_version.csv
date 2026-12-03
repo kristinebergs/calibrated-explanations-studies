@@ -1,0 +1,9 @@
+task,mode,mean_empty_case_pct_ce_0.11.3,mean_empty_case_pct_ce_1.1.1,max_empty_case_pct_ce_1.1.1
+binary,conjugate,3.8,2.6,12.0
+binary,explore,3.8,2.6,12.0
+multiclass,conjugate,0.08333333333333333,0.08333333333333333,1.0
+multiclass,explore,0.08333333333333333,0.08333333333333333,1.0
+plain_regression,conjugate,0.0,0.0,0.0
+plain_regression,explore,0.0,0.0,0.0
+thresholded_regression,conjugate,0.0,4.847222222222222,37.0
+thresholded_regression,explore,0.0,4.847222222222222,37.0

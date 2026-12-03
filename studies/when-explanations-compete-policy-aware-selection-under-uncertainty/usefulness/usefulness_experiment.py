@@ -41,8 +41,12 @@ PRIMARY_COST = 0.5
 FEATURES = ("x1", "x2", "x3", "x4", "x5", "x6")
 CATEGORICAL = (4, 5)
 SCHEMA = 1
-UNIT_DIR = STUDY / "results" / "usefulness" / "units"
-OUT_DIR = STUDY / "evidence" / "usefulness"
+# Roots can be redirected (e.g. to keep runs with another CE version apart):
+# WEC_USEFULNESS_RESULTS replaces results/usefulness, WEC_EVIDENCE replaces evidence/.
+RESULTS_ROOT = Path(os.environ.get("WEC_USEFULNESS_RESULTS") or STUDY / "results" / "usefulness").resolve()
+EVIDENCE_ROOT = Path(os.environ.get("WEC_EVIDENCE") or STUDY / "evidence").resolve()
+UNIT_DIR = RESULTS_ROOT / "units"
+OUT_DIR = EVIDENCE_ROOT / "usefulness"
 
 
 # ---------------------------------------------------------------------------
@@ -144,7 +148,7 @@ def run_unit(replicate: int, cal: int) -> dict:
     from calibrated_explanations import WrapCalibratedExplainer
     from sklearn.ensemble import RandomForestClassifier
 
-    from common_ensure import candidate_records, subsample_calibration
+    from common_ensure import candidate_records, conjunction_kwargs, subsample_calibration
 
     started = time.time()
     seed = SEED0 + replicate
@@ -161,7 +165,7 @@ def run_unit(replicate: int, cal: int) -> dict:
     modes = {"explore": [], "conjugate": []}
     for i, explanation in enumerate(explanations):
         conj = copy.deepcopy(explanation)
-        conj.add_conjunctions(n_top_features=5, max_rule_size=2)
+        conj.add_conjunctions(n_top_features=5, max_rule_size=2, **conjunction_kwargs(conj))
         for mode, expl in (("explore", explanation), ("conjugate", conj)):
             record = candidate_records(expl)
             record["case_index"] = i

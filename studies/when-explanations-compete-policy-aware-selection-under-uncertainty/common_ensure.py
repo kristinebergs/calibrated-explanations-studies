@@ -724,6 +724,22 @@ def _policy_pareto_indexes(
     return sorted(kept_indexes)
 
 
+# Conjunction candidates are the top-n single-feature rules ranked by
+# |prediction - base prediction|, as in the article protocol. CE >= 1.1.0
+# ranks by the ensured score with weight 0.5 by default (ADR-042), which would
+# let the w = 0.5 policy under study choose the candidate pool; request the
+# protocol ranking explicitly where the parameter exists.
+CONJUNCTION_RANKING = "feature_weight"
+
+
+def conjunction_kwargs(explanation: Any) -> dict[str, Any]:
+    """Keyword arguments that keep the protocol conjunction ranking on any CE version."""
+    import inspect
+
+    params = inspect.signature(explanation.add_conjunctions).parameters
+    return {"rnk_metric": CONJUNCTION_RANKING} if "rnk_metric" in params else {}
+
+
 def timed_call(fn, *args, **kwargs):
     """Return (result, elapsed_seconds)."""
 

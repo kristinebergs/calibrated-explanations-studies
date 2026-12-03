@@ -7,11 +7,15 @@ the archive SHA-256 and one SHA-256 per member. Verify an archive with
 
 Included: benchmark units and execution records (381), synthetic units (50)
 and their oracle-aligned records (50), and run logs. Excluded: smoke runs,
-the quarantined pre-fix California Housing unit (``invalid/``), the derived
-reference-only export, and anything else under ``results/``.
+quarantined units (``invalid/``), derived exports, the CE 0.11.3 records
+(``reviewer_0113/``, ``useful_0113/``) and anything else under ``results/``.
 
     python package_raw_results.py
     python package_raw_results.py --verify results/archive/wec-raw-results.tar.gz
+
+The CE 0.11.3 archive of the earlier run is verified against its own manifest:
+
+    python package_raw_results.py --verify results/archive/ce-0.11.3/wec-raw-results.tar.gz         --manifest evidence/ce-0.11.3/raw_results_archive.json
 """
 
 from __future__ import annotations
@@ -88,8 +92,8 @@ def build() -> None:
     print(f"{ARCHIVE} {manifest['archive_bytes'] / 1e6:.1f} MB, sha256 {manifest['archive_sha256']}")
 
 
-def verify(path: Path) -> None:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+def verify(path: Path, manifest_path: Path = MANIFEST) -> None:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if sha256(path) != manifest["archive_sha256"]:
         raise SystemExit("Archive SHA-256 does not match the manifest")
     expected = {e["path"]: e["sha256"] for e in manifest["members"]}
@@ -110,6 +114,7 @@ def verify(path: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--verify", type=Path)
+    parser.add_argument("--manifest", type=Path, default=MANIFEST, help="Manifest used by --verify")
     args = parser.parse_args()
-    verify(args.verify) if args.verify else build()
+    verify(args.verify, args.manifest) if args.verify else build()
     sys.exit(0)

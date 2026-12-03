@@ -15,7 +15,7 @@ publication. No release, DOI or commit hash has been assigned yet.
 
 ## Research question and contribution
 
-An explanation generator (here Calibrated Explanations, CE, version 0.11.3)
+An explanation generator (here Calibrated Explanations, CE, version 1.1.1)
 returns several *alternative explanations* for one prediction. Each comes
 with a calibrated estimate C and an uncertainty interval of width U. The
 article asks how one alternative should be chosen, and how far the choice
@@ -39,64 +39,68 @@ All numbers below are copied from the files named in the
 
 1. **Policy sensitivity (Table 7).** On identical candidate sets,
    equal-weight (w = 0.5) and confidence-only (w = 1) selection choose
-   disjoint optimal candidates in **31.5%** of cases in single-feature mode
-   (95% dataset-bootstrap interval 26.3–36.5) and **34.1%** in conjunctive
-   mode (28.9–39.3). The rate is 19.7% for binary classification and 48.2%
-   for plain regression, and ranges from 0 to 85% across datasets. This
-   replaces the 28.7% of arXiv v2, which used first-maximiser ties and
-   block-level averaging. Disagreement measures *sensitivity to the policy*,
-   not explanation quality.
-2. **Robustness.** Task-level disagreement varies by at most 9.2 percentage
+   disjoint optimal candidates in **29.3%** of cases in single-feature mode
+   (95% dataset-bootstrap interval 25.1–33.3) and **33.2%** in conjunctive
+   mode (28.7–37.5). The rate is 20.5% for binary classification and 47.8%
+   for plain regression, and ranges from 0 to 83% across datasets. This
+   replaces the 28.7% of arXiv v2, which used first-maximiser ties,
+   block-level averaging and CE 0.11.3. Disagreement measures *sensitivity
+   to the policy*, not explanation quality.
+2. **Robustness.** Task-level disagreement varies by at most 9.7 percentage
    points across three seeds, but individual datasets vary much more (mean
-   seed range 10.6–22.9 points). Larger calibration sets lower disagreement
-   for binary classification (−11.3 points from 100 to 500) and thresholded
-   regression (−5.9 points), but not for plain regression. A linear model on
+   seed range 10.7–21.3 points). Larger calibration sets lower disagreement
+   for binary classification (−11.4 points from 100 to 500) and thresholded
+   regression (−2.9 points), but not for plain regression. A linear model on
    identical splits changes disagreement substantially on abalone, so
    sensitivity depends on the learner. That check covers one dataset per task
    and is descriptive.
 3. **Purpose eligibility (synthetic, known data-generating process).**
    Restricting candidates to the type that matches the stated purpose raises
    the share of returned explanations that serve the purpose by an oracle
-   from 65.8% to 83.0% (challenge, single-feature). An independent fresh-data
-   check, with its protocol fixed before generation, gave +16.2 points
-   (13.2–20.0). The gain comes from **abstaining** when no eligible candidate
-   exists (24.7% of challenge cases). With an already purpose-oriented ranking,
-   the total number of successful explanations falls slightly (−1.2 to −5.3
+   from 65.2% to 82.1% (challenge, single-feature). An independent fresh-data
+   check, with its protocol fixed before generation, gave +16.2 points with
+   CE 0.11.3; re-executed on the same data with CE 1.1.1 it gives +15.6
+   (12.6–19.5). The gain comes from **abstaining** when no eligible candidate
+   exists (24.3% of challenge cases). With an already purpose-oriented ranking,
+   the total number of successful explanations falls slightly (−0.7 to −4.7
    points).
 4. **No demonstrated benefit from uncertainty weighting** (negative and
    inconclusive results).
    * In the protocol-fixed decision task, equal-weight selection had
-     *higher* oracle regret than prediction-only ranking (+0.006, 0.003–0.010).
+     *higher* oracle regret than prediction-only ranking (+0.007, 0.003–0.011).
    * Within candidate sets, interval width is unrelated to the error of an
      alternative's estimate (Spearman ≈ 0).
    * Restricting to strictly uncertainty-reducing candidates did not improve
      post-selection reliability. An exploratory sign of harm did not
-     replicate on fresh data (+0.14 points, −0.10 to +0.39).
+     replicate on fresh data (+0.22 points, −0.06 to +0.56).
 5. **Stępka-style ideal-point selection is a normalisation variant of the
    article score.** With min-max normalisation on the non-dominated front,
    the L1 ideal point equals the w = 0.5 score (identical choices in all
-   14,010 tested cases). Observed differences come from the normalisation
+   14,187 tested cases). Observed differences come from the normalisation
    reference, not from the scalarisation.
 6. **Feasibility restrictions empty candidate sets.** Excluding immutable
    features (diabetes, California Housing) keeps only 18–68% of eligible
    candidates. For California Housing thresholded counter-oriented sets, it
-   raises the share of empty results from 39% to 69% (single-feature) and
-   from 24% to 65% (conjunctive). This is feasibility of the stated
+   raises the share of empty results from 37% to 69% (single-feature) and
+   from 21% to 62% (conjunctive). This is feasibility of the stated
    condition, not causal recourse.
 7. **δ-CLUE transfer.** The archived outputs reproduce every published
    δ-CLUE statistic exactly (e.g. 85.2% of cases with candidates; 11.3% and
    12.7% disagreement). The candidates themselves cannot be regenerated from
    this repository.
-8. **Known defect.** CE 0.11.3 mislabels or omits some single-feature
-   *categorical* alternatives (see [Limitations](#known-defects-and-limitations)).
-   The published candidate sets for categorical-heavy datasets are
-   therefore truncated.
+8. **CE version.** All experiments were rerun with CE 1.1.1, which fixes a
+   defect in CE 0.11.3 (used for arXiv v2) that mislabelled or omitted
+   single-feature *categorical* alternatives. CE 1.1.1 also computes
+   thresholded-regression probabilities more precisely. Candidate counts
+   therefore differ from arXiv v2 Table 6, and thresholded regression now
+   has empty candidate sets in 4.8% of cases. The conclusions above hold
+   under both versions; see [CE versions](#ce-versions).
 
 ## The four experiment groups
 
 | Group | What it tests | How to read it | Does **not** support |
 | --- | --- | --- | --- |
-| **Reference benchmark**: 41 Appendix B datasets, random forest, seed 42, calibration 100, single and conjunctive modes | Candidate multiplicity (Table 6) and tie-aware policy disagreement (Table 7); eligibility, Stępka-style selection, policy grid, plain-regression normalisation, immutable-feature restriction, coordinate ranges | Descriptive behaviour of the selection layer on CE 0.11.3 output. The dataset is the inference unit. | Explanation quality, user benefit, or claims about other generators |
+| **Reference benchmark**: 41 Appendix B datasets, random forest, seed 42, calibration 100, single and conjunctive modes | Candidate multiplicity (Table 6) and tie-aware policy disagreement (Table 7); eligibility, Stępka-style selection, policy grid, plain-regression normalisation, immutable-feature restriction, coordinate ranges | Descriptive behaviour of the selection layer on CE 1.1.1 output. The dataset is the inference unit. | Explanation quality, user benefit, or claims about other generators |
 | **Robustness study**: seeds 42/123/2024 × calibration 100/300/500, plus a matched random-forest-vs-linear check on diabetes, wineR and abalone | Stability of disagreement and multiplicity | Seeds are repeated observations within datasets, not new datasets | General model-family claims (one dataset per task) |
 | **Synthetic oracle studies**: known data-generating process, 20 + 10 replicates | (a) decision regret; (b) E1 purpose suitability, E2 post-selection reliability, E3 sensitivity; (c) two fresh-data confirmatory contrasts | Oracle truth is available, so relevance and error can be measured. (a) and (c) follow internally fixed protocols; (b) is exploratory. | Human decision quality, real-world recourse, coverage guarantees, transfer to the benchmark |
 | **δ-CLUE transfer check**: five binary datasets, archived outputs | Whether the selection interface applies to a second generator | Reproduction of archived statistics only | Regeneration of δ-CLUE candidates, or generator comparison |
@@ -123,7 +127,8 @@ All paths are relative to this folder.
 | Stępka comparison (R1.1) | `evidence/all/ideal_point_*.csv`, `ideal_point_method.md` | `ideal_point_method.md` | same |
 | Coordinate ranges (Reviewer 2) | `evidence/all/coordinate_ranges.csv` | Method notes | same |
 | Robustness (R1.5) | `evidence/all/robustness_{summary,datasets,blocks,calibration_effect,multiplicity}.csv`, `model_family_comparison.csv` | Method notes | same |
-| CE categorical defect | `evidence/all/ce_categorical_defect.csv` | `ce_categorical_defect.py` docstring | `python ce_categorical_defect.py` |
+| CE version comparison (1.1.1 vs 0.11.3) | `evidence/ce-0.11.3/*_by_version.csv` | [CE versions](#ce-versions) | `compare_ce_versions.py` (needs both exports) |
+| CE 0.11.3 categorical defect | `evidence/ce-0.11.3/ce_categorical_defect.csv` | `ce_categorical_defect.py` docstring | `python ce_categorical_defect.py` (needs the 0.11.3 archive) |
 | Decision-regret experiment (R1.3) | `evidence/usefulness/*.csv`, `usefulness/RESULTS.md` | `usefulness/PROTOCOL.md` | `python usefulness/usefulness_experiment.py --analyze` |
 | Purpose suitability (REV-22, R1.1–3) | `evidence/usefulness_followup/table_purpose_suitability.tex`, `e1_*.csv` | `usefulness/PROTOCOL_FOLLOWUP.md` | `python usefulness/purpose_analysis.py && python usefulness/make_tables.py` |
 | Post-selection reliability (R1.4) | `evidence/usefulness_followup/table_reliability.tex`, `e2_*.csv` | same | same |
@@ -137,25 +142,29 @@ All paths are relative to this folder.
 ### Authoritative evidence
 
 * **`evidence/all/`** is the authoritative export of the completed 381-unit
-  benchmark (status COMPLETE: 381 of 381 units valid, no split-consistency
+  benchmark with CE 1.1.1 (381 of 381 units valid, no split-consistency
   problems). It contains every reference-run file, including Tables 6/7,
   because those are computed from the seed-42/calibration-100 subset of the
   same units.
-* A separate reference-only export (`--scope reference`) is byte-identical
-  for all shared analysis files. It is therefore kept only locally under
-  `results/reviewer_full/exports_reference/` and not published.
-* **`evidence/usefulness/`**, **`evidence/usefulness_followup/`** and
-  **`evidence/delta_clue/`** hold the synthetic and δ-CLUE results.
-* **`evidence/raw_results_archive.json`** describes the raw-records archive
-  (below).
+* **`evidence/usefulness/`** and **`evidence/usefulness_followup/`** hold the
+  synthetic results with CE 1.1.1; **`evidence/delta_clue/`** holds the
+  δ-CLUE reproduction (independent of CE).
+* **`evidence/raw_results_archive.json`** describes the CE 1.1.1 raw-records
+  archive (below).
+* **`evidence/ce-0.11.3/`** keeps what is specific to the earlier CE 0.11.3
+  run: the arXiv v2 Table 6 match, the scope of the categorical defect, the
+  raw-archive manifest of that run, and the version comparison. The complete
+  CE 0.11.3 evidence is in Git at commit `203927e` (`evidence/`).
 
 ### Manuscript correspondence
 
-* Values that should not change in revision were checked against arXiv v2:
-  * Table 6 is reproduced within 0.01 candidates (binary) and 0.5 candidates
-    (all settings); see `table6_compatibility.csv`.
+* Protocol compatibility with arXiv v2 was checked on the CE 0.11.3 run:
+  * Table 6 was reproduced within 0.01 candidates (binary) and 0.5
+    candidates (all settings); see `evidence/ce-0.11.3/table6_compatibility.csv`.
   * All five δ-CLUE statistics are reproduced exactly; see
     `evidence/delta_clue/delta_clue_reproduction.json`.
+* With CE 1.1.1, Table 6 **must be revised**: `evidence/all/table6.tex` and
+  `evidence/ce-0.11.3/candidate_counts_by_version.csv` give the new counts.
 * The revised manuscript was not available, so exact agreement between its
   final text and these files could not be verified.
 * The numbers in this README and in `reviewer_evidence_summary.md` were
@@ -163,25 +172,14 @@ All paths are relative to this folder.
 
 ## Known defects and limitations
 
-* **CE 0.11.3 categorical-alternative defect.** `AlternativeExplanation.get_rules`
-  removes the factual category but indexes per-category predictions by the
-  reduced position. Single-feature alternatives after the factual category
-  carry the previous category's prediction, and the last category is never
-  offered. Conjunctions are unaffected. The same code is in the current CE
-  development branch; CE was not modified.
-  * The mapping was verified exactly in the synthetic study: every stored
-    prediction was reproduced.
-  * In the reference benchmark, up to 83% (german), 70% (ttt) and 60%
-    (anacalt) of intended single-feature alternatives are missing (upper
-    bounds), and up to 29% of reported single-feature candidates carry a
-    shifted label (`ce_categorical_defect.csv`). arXiv v2 Table 6 matches
-    the reference run, so the original experiment shares the truncation.
-  * Coordinate-based results (Tables 6/7) describe the sets CE actually
-    returns. Label-based results use feature identity only, which is correct.
-    In the synthetic study, excluding mislabelled candidates changes no
-    result by more than 1.04 points.
-  * Rerunning the categorical-heavy datasets after a CE fix would change the
-    candidate sets. That has not been done.
+* **Empty candidate sets in thresholded regression.** With CE 1.1.1, 4.8%
+  of thresholded-regression cases have no alternative at all (up to 37% for
+  mortgage). Their factual probability lies at the edge of the calibration
+  distribution, so every alternative falls in the same Venn–Abers bin and has
+  the factual interval; CE drops such alternatives by design. These cases are
+  excluded from disagreement rates (`n_valid` in `table7.csv`).
+* **Earlier CE 0.11.3 results (arXiv v2) are affected by a CE defect**; see
+  [CE versions](#ce-versions).
 * **Dataset provenance.** The 41 data files were added in the repository's
   initial commit without upstream source, version or licence metadata. Their
   SHA-256 hashes, row counts and feature counts are recorded in
@@ -194,8 +192,8 @@ All paths are relative to this folder.
     `concreate.txt` and `mortage.txt`.
 * **California Housing.** 207 missing `total_bedrooms` values are imputed by
   the median of the proper training split, because CE calibration rejects
-  missing values. This changed Table 7 by at most 0.2 points; the pre-fix
-  unit is kept locally only.
+  missing values. In the CE 0.11.3 run this changed Table 7 by at most 0.2
+  points relative to an earlier unimputed seed-42 unit.
 * **δ-CLUE.** Only outputs were archived. `common_delta_clue.py` is a later
   revision of the method (22 of 25 configuration fields match; categorical
   handling changed), its driver script is missing, and PyTorch is not part of
@@ -205,13 +203,58 @@ All paths are relative to this folder.
   decisions, real-world recourse or post-selection coverage, and Venn–Abers
   widths are not treated as coverage intervals.
 * **Model-family check.** One dataset per task; descriptive only.
-* **Code provenance.** The units were generated from this working tree on
-  top of commit `5f3b8a2` before it was committed. During the run two
-  generation changes were made: median imputation (affecting only
-  California Housing, whose units were recomputed) and short temporary file
-  names (no effect on results). Each unit records its configuration and
-  software versions but not a commit hash. Record the release commit when
-  this artifact is committed.
+* **Code provenance.** The CE 1.1.1 units were generated from this working
+  tree on top of commit `203927e`, before the CE 1.1.1 adaptations were
+  committed (conjunction ranking, version-aware oracle alignment, output
+  paths). Each unit records its configuration and software versions but not
+  a commit hash. Record the release commit when this artifact is committed.
+
+## CE versions
+
+The arXiv v2 experiments and the first revision run used CE 0.11.3. Every
+experiment except δ-CLUE was rerun with CE 1.1.1; all other packages are
+unchanged. Three CE changes matter here:
+
+* **Categorical alternatives (CE issue #270, fixed in 1.1.1).** CE 0.11.3
+  removed the factual category from the category list but indexed the
+  per-category predictions by the reduced position. Single-feature
+  alternatives after the factual category carried the previous category's
+  prediction, and the last category was never offered. In the 0.11.3
+  reference run up to 83% (german), 70% (ttt) and 60% (anacalt) of intended
+  single-feature alternatives were missing (upper bounds), and up to 29% of
+  reported single-feature candidates carried a shifted label
+  (`evidence/ce-0.11.3/ce_categorical_defect.csv`). arXiv v2 Table 6 matches
+  that run, so the published experiment shares the truncation. With CE 1.1.1
+  every stored synthetic candidate is reproduced at its stated category,
+  confirming the fix.
+* **Thresholded-regression precision (CE issue #251, 1.0.2).** Calibration
+  scores are rounded to 10 instead of 4 decimals. This changes P(y ≤ t) by up
+  to 0.11 in the smoke data and removes alternatives whose interval was only
+  spuriously different from the factual one. Thresholded single-feature sets
+  shrink from 11.8 to 7.3 candidates on average.
+* **Conjunction candidates (ADR-042, 1.1.0).** `add_conjunctions` now ranks
+  its candidate rules by the ensured score with weight 0.5 by default. That
+  would let the w = 0.5 policy under study choose the candidate pool, so the
+  study requests the article's |Δp| ranking explicitly
+  (`rnk_metric="feature_weight"`, see `common_ensure.conjunction_kwargs`).
+  Smoke runs confirmed identical conjunctive candidates on numeric data
+  except where exact |Δp| ties at the top-5 boundary are now broken by
+  narrower interval, then lower index (at most one case per smoke unit).
+
+Effect on the main results (`evidence/ce-0.11.3/*_by_version.csv`):
+
+| Result | CE 0.11.3 | CE 1.1.1 |
+| --- | --- | --- |
+| Table 7, all settings, single / conjunctive | 31.5 / 34.1% | 29.3 / 33.2% |
+| Table 7, thresholded regression, single | 20.9% | 16.2% |
+| Table 6, thresholded candidates (single, p50) | 11.7 | 7.5 |
+| Table 6, binary conjunctive candidates | 69.3 | 93.4 |
+| Synthetic regret A − P | +0.0062 | +0.0069 |
+| Purpose eligibility C1 (confirmatory) | +16.2 | +15.6 |
+| Ensured eligibility C2 (confirmatory) | +0.14, not confirmed | +0.22, not confirmed |
+
+No conclusion changes. The manuscript should report the CE 1.1.1 values and
+state that the version fixes the categorical defect.
 
 ## Reproduction
 
@@ -251,7 +294,7 @@ Read the files in `evidence/` (CSV, JSON, LaTeX), the result notes
 
 ### 2. Regenerate tables and analyses from saved candidate records
 
-Obtain `wec-raw-results.tar.gz` (164 MB; see `evidence/raw_results_archive.json`
+Obtain `wec-raw-results.tar.gz` (146 MB; see `evidence/raw_results_archive.json`
 for its SHA-256 and per-file hashes) and restore it:
 
 ```bash
@@ -259,7 +302,6 @@ python package_raw_results.py --verify /path/to/wec-raw-results.tar.gz
 tar -xzf /path/to/wec-raw-results.tar.gz
 mkdir -p results && cp -r wec-raw-results/* results/   # PowerShell: Copy-Item -Recurse wec-raw-results\* results\
 python run_reviewer_evidence.py --full --steps validate export   # benchmark -> evidence/all (about 5 min)
-python ce_categorical_defect.py
 python usefulness/usefulness_experiment.py --analyze
 python usefulness/purpose_analysis.py                            # about 4 min
 python usefulness/make_tables.py
@@ -268,19 +310,25 @@ python delta_clue/summarize_delta_clue.py                         # needs only t
 python -m unittest discover -s tests
 ```
 
-This regeneration was verified: all 64 published evidence files were
-reproduced byte for byte. The only exception is the `generated` timestamp in
-`evidence/all/run_manifest.json`. The archive contains Python pickles, so
-load only a hash-verified copy.
+This regeneration was verified: all 61 published CE 1.1.1 evidence files
+were reproduced byte for byte. The only exception is the `generated`
+timestamp in `evidence/all/run_manifest.json`. The archive contains Python
+pickles, so load only a hash-verified copy.
+
+The CE 0.11.3 raw records are a separate archive described by
+`evidence/ce-0.11.3/raw_results_archive.json`. To rerun
+`ce_categorical_defect.py`, extract it and rename its `reviewer_full` folder
+to `results/reviewer_0113`.
 
 ### 3. Reproduce the experiments from scratch
 
-Expensive: the benchmark took about 35 CPU-hours. Run only one parallel job
-at a time, because concurrent pools exhausted 32 GB of memory.
+Expensive: the benchmark took about 15 CPU-hours (2.5 hours with 6 workers).
+Run only one parallel job at a time, because concurrent pools exhausted
+32 GB of memory.
 
 ```bash
 python run_reviewer_evidence.py --smoke                                  # 7-unit check, outputs under results/
-python run_reviewer_evidence.py --full --steps generate --workers 12     # 381 units, resumable
+python run_reviewer_evidence.py --full --steps generate --workers 6      # 381 units, resumable
 python run_reviewer_evidence.py --full --steps validate export
 python usefulness/usefulness_experiment.py --generate --workers 6        # 40 synthetic units
 python usefulness/oracle_alignment.py --workers 6
@@ -302,7 +350,7 @@ python usefulness/oracle_alignment.py --replicates 1000-1009 --cal-sizes 100
 
 | Item | Value |
 | --- | --- |
-| Benchmark | 41 datasets (5 binary, 12 multiclass, 24 regression); 100 test cases; calibration pool 500; calibration sizes 100/300/500 (subsample seed = split seed + size); seeds 42/123/2024; `n_top_features=5`, `max_rule_size=2`; random forest (scikit-learn defaults, `random_state=seed`); plain-regression difficulty from forest variance (kNN, k = 25, for the matched check); thresholds at the 25/50/75th percentiles of non-test targets; plain-regression intervals at the 5th/95th percentiles |
+| Benchmark | 41 datasets (5 binary, 12 multiclass, 24 regression); 100 test cases; calibration pool 500; calibration sizes 100/300/500 (subsample seed = split seed + size); seeds 42/123/2024; `n_top_features=5`, `max_rule_size=2`, conjunction candidates ranked by abs(Δp) (`rnk_metric="feature_weight"`); random forest (scikit-learn defaults, `random_state=seed`); plain-regression difficulty from forest variance (kNN, k = 25, for the matched check); thresholds at the 25/50/75th percentiles of non-test targets; plain-regression intervals at the 5th/95th percentiles |
 | Table 7 statistics | tie tolerance 1e-12 + 1e-9·abs(max score); dataset bootstrap with 2,000 draws, seed 1729 |
 | Synthetic studies | replicates 0–19 (seeds 5000–5019, calibration 100 and 500) and 1000–1009 (seeds 6000–6009, calibration 100); 1,000 training, 500 calibration-pool and 100 test observations; replicate bootstrap with 10,000 draws, seed 2027 |
 | Units | 381 benchmark and 50 synthetic. Each stores its configuration, software versions and SHA-256 split fingerprints |
@@ -338,7 +386,7 @@ python usefulness/oracle_alignment.py --replicates 1000-1009 --cal-sizes 100
     judges purpose suitability.
   * `q_ce` is the truth at CE's own evaluation points and judges estimation
     error.
-  * Their mean gap (0.015–0.022) is not miscalibration.
+  * Their mean gap (0.011–0.020) is not miscalibration.
 * **Legacy material.** `export_ensure_tables_latex.py` reproduces the earlier
   first-maximiser diagnostics and must not be used for the revised Table 7.
   The 2024 ENSURED study is in `legacy/ensure`; `SOURCE_INVENTORY.md`
@@ -352,11 +400,12 @@ python usefulness/oracle_alignment.py --replicates 1000-1009 --cal-sizes 100
 | `experiment_ensure_{binary,multiclass,regression}.py`, `common_ensure.py`, `models_ensure.py`, `datasets_ensure.py` | Candidate generation with CE |
 | `reviewer_analysis.py` | All benchmark analyses and LaTeX tables |
 | `feature_semantics.py` | Documented immutable features |
-| `ce_categorical_defect.py` | Scope of the CE 0.11.3 defect |
+| `ce_categorical_defect.py` | Scope of the CE 0.11.3 defect (fixed in CE 1.1.1) |
+| `compare_ce_versions.py` | Headline results under two CE versions |
 | `package_raw_results.py` | Builds and verifies the raw-records archive |
 | `usefulness/` | Synthetic studies: protocols, code, results notes |
 | `delta_clue/`, `common_delta_clue.py` | Archived δ-CLUE outputs, summary script, later method revision |
 | `evidence/` | Published results |
-| `tests/` | 32 focused tests (synthetic checks, never empirical results) |
+| `tests/` | 33 focused tests (synthetic checks, never empirical results) |
 | `requirements-lock.txt`, `environment.yml` | Exact environment |
 | `results/` | Raw units and logs; ignored by Git and distributed as the archive |

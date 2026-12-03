@@ -6,10 +6,11 @@
 from __future__ import annotations
 
 import csv
+import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "evidence" / "usefulness_followup"
+OUT = Path(os.environ.get("WEC_EVIDENCE") or HERE.parent / "evidence").resolve() / "usefulness_followup"
 PURPOSE = {"challenge": "Challenge", "reinforcement": "Reinforcement", "review": "Review"}
 MODE = {"explore": "single", "conjugate": "conj."}
 

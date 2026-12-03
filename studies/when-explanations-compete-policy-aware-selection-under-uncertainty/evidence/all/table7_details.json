@@ -18,121 +18,121 @@
       "task": "binary",
       "mode": "conjugate",
       "dataset": "diabetes",
-      "disagreement_rate": 0.39,
+      "disagreement_rate": 0.4,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 39,
-          "tie_left": 22,
+          "disagreement": 40,
+          "tie_left": 24,
           "tie_right": 6,
-          "tie_either": 22
+          "tie_either": 24
         }
       ],
       "valid": 100,
-      "disagreement": 39,
-      "tie_left": 22,
+      "disagreement": 40,
+      "tie_left": 24,
       "tie_right": 6,
-      "tie_either": 22,
-      "median_abs_delta_c": 0.0213013838013838,
-      "median_abs_delta_u": 0.06204292783240151
+      "tie_either": 24,
+      "median_abs_delta_c": 0.024801587301587324,
+      "median_abs_delta_u": 0.06753863826232248
     },
     {
       "task": "binary",
       "mode": "conjugate",
       "dataset": "german",
-      "disagreement_rate": 0.2073170731707317,
+      "disagreement_rate": 0.4431818181818182,
       "thresholds": [
         {
           "name": null,
           "value": null,
-          "valid": 82,
-          "disagreement": 17,
-          "tie_left": 47,
-          "tie_right": 42,
-          "tie_either": 49
+          "valid": 88,
+          "disagreement": 39,
+          "tie_left": 63,
+          "tie_right": 44,
+          "tie_either": 65
         }
       ],
-      "valid": 82,
-      "disagreement": 17,
-      "tie_left": 47,
-      "tie_right": 42,
-      "tie_either": 49,
+      "valid": 88,
+      "disagreement": 39,
+      "tie_left": 63,
+      "tie_right": 44,
+      "tie_either": 65,
       "median_abs_delta_c": 0.009268358279974631,
-      "median_abs_delta_u": 0.01542922232577415
+      "median_abs_delta_u": 0.015429222325774039
     },
     {
       "task": "binary",
       "mode": "conjugate",
       "dataset": "kc1",
-      "disagreement_rate": 0.13131313131313133,
+      "disagreement_rate": 0.1111111111111111,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 99,
-          "disagreement": 13,
-          "tie_left": 42,
+          "disagreement": 11,
+          "tie_left": 41,
           "tie_right": 38,
-          "tie_either": 42
+          "tie_either": 41
         }
       ],
       "valid": 99,
-      "disagreement": 13,
-      "tie_left": 42,
+      "disagreement": 11,
+      "tie_left": 41,
       "tie_right": 38,
-      "tie_either": 42,
-      "median_abs_delta_c": 0.014584026639735848,
-      "median_abs_delta_u": 0.032424377171314966
+      "tie_either": 41,
+      "median_abs_delta_c": 0.014584026639735792,
+      "median_abs_delta_u": 0.03242437717131483
     },
     {
       "task": "binary",
       "mode": "conjugate",
       "dataset": "pc4",
-      "disagreement_rate": 0.37,
+      "disagreement_rate": 0.34,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 37,
-          "tie_left": 64,
-          "tie_right": 40,
-          "tie_either": 66
+          "disagreement": 34,
+          "tie_left": 65,
+          "tie_right": 45,
+          "tie_either": 68
         }
       ],
       "valid": 100,
-      "disagreement": 37,
-      "tie_left": 64,
-      "tie_right": 40,
-      "tie_either": 66,
-      "median_abs_delta_c": 0.02290950744558992,
-      "median_abs_delta_u": 0.03286528286528284
+      "disagreement": 34,
+      "tie_left": 65,
+      "tie_right": 45,
+      "tie_either": 68,
+      "median_abs_delta_c": 0.023745514234196033,
+      "median_abs_delta_u": 0.038817663817663814
     },
     {
       "task": "binary",
       "mode": "conjugate",
       "dataset": "ttt",
-      "disagreement_rate": 0.06,
+      "disagreement_rate": 0.02,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 6,
-          "tie_left": 31,
-          "tie_right": 28,
-          "tie_either": 31
+          "disagreement": 2,
+          "tie_left": 22,
+          "tie_right": 21,
+          "tie_either": 22
         }
       ],
       "valid": 100,
-      "disagreement": 6,
-      "tie_left": 31,
-      "tie_right": 28,
-      "tie_either": 31,
-      "median_abs_delta_c": 0.04041759207899026,
-      "median_abs_delta_u": 0.0869617224880383
+      "disagreement": 2,
+      "tie_left": 22,
+      "tie_right": 21,
+      "tie_either": 22,
+      "median_abs_delta_c": 0.03473419953240581,
+      "median_abs_delta_u": 0.06073174537133347
     },
     {
       "task": "binary",
@@ -162,25 +162,25 @@
       "task": "binary",
       "mode": "explore",
       "dataset": "german",
-      "disagreement_rate": 0.13414634146341464,
+      "disagreement_rate": 0.20454545454545456,
       "thresholds": [
         {
           "name": null,
           "value": null,
-          "valid": 82,
-          "disagreement": 11,
-          "tie_left": 35,
-          "tie_right": 33,
-          "tie_either": 38
+          "valid": 88,
+          "disagreement": 18,
+          "tie_left": 45,
+          "tie_right": 44,
+          "tie_either": 50
         }
       ],
-      "valid": 82,
-      "disagreement": 11,
-      "tie_left": 35,
-      "tie_right": 33,
-      "tie_either": 38,
-      "median_abs_delta_c": 0.035865349004931435,
-      "median_abs_delta_u": 0.1389081389081388
+      "valid": 88,
+      "disagreement": 18,
+      "tie_left": 45,
+      "tie_right": 44,
+      "tie_either": 50,
+      "median_abs_delta_c": 0.024148114925733488,
+      "median_abs_delta_u": 0.07142610590886467
     },
     {
       "task": "binary",
@@ -210,47 +210,47 @@
       "task": "binary",
       "mode": "explore",
       "dataset": "pc4",
-      "disagreement_rate": 0.25,
+      "disagreement_rate": 0.26,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 25,
+          "disagreement": 26,
           "tie_left": 34,
           "tie_right": 18,
           "tie_either": 34
         }
       ],
       "valid": 100,
-      "disagreement": 25,
+      "disagreement": 26,
       "tie_left": 34,
       "tie_right": 18,
       "tie_either": 34,
-      "median_abs_delta_c": 0.02290950744558992,
+      "median_abs_delta_c": 0.019091256204658263,
       "median_abs_delta_u": 0.027472527472527458
     },
     {
       "task": "binary",
       "mode": "explore",
       "dataset": "ttt",
-      "disagreement_rate": 0.09,
+      "disagreement_rate": 0.05,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 9,
-          "tie_left": 14,
-          "tie_right": 14,
-          "tie_either": 16
+          "disagreement": 5,
+          "tie_left": 23,
+          "tie_right": 21,
+          "tie_either": 23
         }
       ],
       "valid": 100,
-      "disagreement": 9,
-      "tie_left": 14,
-      "tie_right": 14,
-      "tie_either": 16,
+      "disagreement": 5,
+      "tie_left": 23,
+      "tie_right": 21,
+      "tie_either": 23,
       "median_abs_delta_c": 0.17142857142857143,
       "median_abs_delta_u": 0.22058823529411764
     },
@@ -258,97 +258,97 @@
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "cars",
-      "disagreement_rate": 0.030303030303030304,
+      "disagreement_rate": 0.010101010101010102,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 99,
-          "disagreement": 3,
-          "tie_left": 57,
-          "tie_right": 57,
-          "tie_either": 57
+          "disagreement": 1,
+          "tie_left": 60,
+          "tie_right": 60,
+          "tie_either": 60
         }
       ],
       "valid": 99,
-      "disagreement": 3,
-      "tie_left": 57,
-      "tie_right": 57,
-      "tie_either": 57,
-      "median_abs_delta_c": 0.006749541906720835,
-      "median_abs_delta_u": 0.019854425289623334
+      "disagreement": 1,
+      "tie_left": 60,
+      "tie_right": 60,
+      "tie_either": 60,
+      "median_abs_delta_c": 0.0005286787559046768,
+      "median_abs_delta_u": 0.06381970609377685
     },
     {
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "cmc",
-      "disagreement_rate": 0.21,
+      "disagreement_rate": 0.19,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 21,
-          "tie_left": 11,
-          "tie_right": 13,
-          "tie_either": 13
+          "disagreement": 19,
+          "tie_left": 20,
+          "tie_right": 17,
+          "tie_either": 21
         }
       ],
       "valid": 100,
-      "disagreement": 21,
-      "tie_left": 11,
-      "tie_right": 13,
-      "tie_either": 13,
-      "median_abs_delta_c": 0.06151953439326102,
-      "median_abs_delta_u": 0.07794418385095975
+      "disagreement": 19,
+      "tie_left": 20,
+      "tie_right": 17,
+      "tie_either": 21,
+      "median_abs_delta_c": 0.039805263147894066,
+      "median_abs_delta_u": 0.061945366073778596
     },
     {
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "cool",
-      "disagreement_rate": 0.58,
+      "disagreement_rate": 0.57,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 58,
-          "tie_left": 34,
-          "tie_right": 41,
-          "tie_either": 50
+          "disagreement": 57,
+          "tie_left": 26,
+          "tie_right": 42,
+          "tie_either": 46
         }
       ],
       "valid": 100,
-      "disagreement": 58,
-      "tie_left": 34,
-      "tie_right": 41,
-      "tie_either": 50,
-      "median_abs_delta_c": 0.40416613901328763,
-      "median_abs_delta_u": 0.9825797537444325
+      "disagreement": 57,
+      "tie_left": 26,
+      "tie_right": 42,
+      "tie_either": 46,
+      "median_abs_delta_c": 0.43007360672975814,
+      "median_abs_delta_u": 1.0131010665246376
     },
     {
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "heat",
-      "disagreement_rate": 0.01,
+      "disagreement_rate": 0.02,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 1,
-          "tie_left": 57,
-          "tie_right": 58,
-          "tie_either": 58
+          "disagreement": 2,
+          "tie_left": 60,
+          "tie_right": 61,
+          "tie_either": 61
         }
       ],
       "valid": 100,
-      "disagreement": 1,
-      "tie_left": 57,
-      "tie_right": 58,
-      "tie_either": 58,
-      "median_abs_delta_c": 0.03690029962884145,
-      "median_abs_delta_u": 0.05865985190261591
+      "disagreement": 2,
+      "tie_left": 60,
+      "tie_right": 61,
+      "tie_either": 61,
+      "median_abs_delta_c": 0.026568792102268535,
+      "median_abs_delta_u": 0.05934532367235368
     },
     {
       "task": "multiclass",
@@ -378,73 +378,73 @@
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "steel",
-      "disagreement_rate": 0.2,
+      "disagreement_rate": 0.19,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 20,
-          "tie_left": 15,
-          "tie_right": 14,
-          "tie_either": 15
+          "disagreement": 19,
+          "tie_left": 14,
+          "tie_right": 13,
+          "tie_either": 14
         }
       ],
       "valid": 100,
-      "disagreement": 20,
-      "tie_left": 15,
-      "tie_right": 14,
-      "tie_either": 15,
-      "median_abs_delta_c": 0.049875564675749356,
-      "median_abs_delta_u": 0.1942887220481997
+      "disagreement": 19,
+      "tie_left": 14,
+      "tie_right": 13,
+      "tie_either": 14,
+      "median_abs_delta_c": 0.044014730257466994,
+      "median_abs_delta_u": 0.21064324391598843
     },
     {
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "vehicle",
-      "disagreement_rate": 0.24,
+      "disagreement_rate": 0.25,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 24,
-          "tie_left": 17,
-          "tie_right": 16,
-          "tie_either": 19
+          "disagreement": 25,
+          "tie_left": 18,
+          "tie_right": 17,
+          "tie_either": 20
         }
       ],
       "valid": 100,
-      "disagreement": 24,
-      "tie_left": 17,
-      "tie_right": 16,
-      "tie_either": 19,
-      "median_abs_delta_c": 0.008939979875515813,
-      "median_abs_delta_u": 0.0963306635613598
+      "disagreement": 25,
+      "tie_left": 18,
+      "tie_right": 17,
+      "tie_either": 20,
+      "median_abs_delta_c": 0.008274233567357236,
+      "median_abs_delta_u": 0.09567333607208556
     },
     {
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "vowel",
-      "disagreement_rate": 0.28,
+      "disagreement_rate": 0.25,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 28,
+          "disagreement": 25,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 28,
+      "disagreement": 25,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.04780211930533143,
-      "median_abs_delta_u": 0.08136799601717584
+      "median_abs_delta_c": 0.031294546301795734,
+      "median_abs_delta_u": 0.08040746595529547
     },
     {
       "task": "multiclass",
@@ -457,16 +457,16 @@
           "value": null,
           "valid": 100,
           "disagreement": 5,
-          "tie_left": 9,
-          "tie_right": 10,
-          "tie_either": 10
+          "tie_left": 10,
+          "tie_right": 11,
+          "tie_either": 11
         }
       ],
       "valid": 100,
       "disagreement": 5,
-      "tie_left": 9,
-      "tie_right": 10,
-      "tie_either": 10,
+      "tie_left": 10,
+      "tie_right": 11,
+      "tie_either": 11,
       "median_abs_delta_c": 0.0007932052342880525,
       "median_abs_delta_u": 0.003797268907562823
     },
@@ -474,121 +474,121 @@
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "wineR",
-      "disagreement_rate": 0.45,
+      "disagreement_rate": 0.44,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 45,
-          "tie_left": 6,
+          "disagreement": 44,
+          "tie_left": 5,
           "tie_right": 3,
-          "tie_either": 6
+          "tie_either": 5
         }
       ],
       "valid": 100,
-      "disagreement": 45,
-      "tie_left": 6,
+      "disagreement": 44,
+      "tie_left": 5,
       "tie_right": 3,
-      "tie_either": 6,
-      "median_abs_delta_c": 0.026847486185587743,
-      "median_abs_delta_u": 0.12806681278570586
+      "tie_either": 5,
+      "median_abs_delta_c": 0.027317189818771404,
+      "median_abs_delta_u": 0.11108544251388874
     },
     {
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "wineW",
-      "disagreement_rate": 0.46,
+      "disagreement_rate": 0.05,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 46,
-          "tie_left": 1,
-          "tie_right": 0,
-          "tie_either": 1
+          "disagreement": 5,
+          "tie_left": 24,
+          "tie_right": 24,
+          "tie_either": 25
         }
       ],
       "valid": 100,
-      "disagreement": 46,
-      "tie_left": 1,
-      "tie_right": 0,
-      "tie_either": 1,
-      "median_abs_delta_c": 0.051115906399533756,
-      "median_abs_delta_u": 0.12262069530514746
+      "disagreement": 5,
+      "tie_left": 24,
+      "tie_right": 24,
+      "tie_either": 25,
+      "median_abs_delta_c": 0.04258841154561854,
+      "median_abs_delta_u": 0.20383625236418454
     },
     {
       "task": "multiclass",
       "mode": "conjugate",
       "dataset": "yeast",
-      "disagreement_rate": 0.54,
+      "disagreement_rate": 0.57,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 54,
-          "tie_left": 1,
+          "disagreement": 57,
+          "tie_left": 0,
           "tie_right": 0,
-          "tie_either": 1
+          "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 54,
-      "tie_left": 1,
+      "disagreement": 57,
+      "tie_left": 0,
       "tie_right": 0,
-      "tie_either": 1,
-      "median_abs_delta_c": 0.07487281637883342,
-      "median_abs_delta_u": 0.16033047714605986
+      "tie_either": 0,
+      "median_abs_delta_c": 0.07408067138125563,
+      "median_abs_delta_u": 0.14516184085578399
     },
     {
       "task": "multiclass",
       "mode": "explore",
       "dataset": "cars",
-      "disagreement_rate": 0.020202020202020204,
+      "disagreement_rate": 0.010101010101010102,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 99,
-          "disagreement": 2,
-          "tie_left": 49,
-          "tie_right": 49,
-          "tie_either": 49
+          "disagreement": 1,
+          "tie_left": 58,
+          "tie_right": 58,
+          "tie_either": 58
         }
       ],
       "valid": 99,
-      "disagreement": 2,
-      "tie_left": 49,
-      "tie_right": 49,
-      "tie_either": 49,
-      "median_abs_delta_c": 0.009316173146871887,
-      "median_abs_delta_u": 0.03561576675127226
+      "disagreement": 1,
+      "tie_left": 58,
+      "tie_right": 58,
+      "tie_either": 58,
+      "median_abs_delta_c": 0.0005286787559046768,
+      "median_abs_delta_u": 0.06381970609377685
     },
     {
       "task": "multiclass",
       "mode": "explore",
       "dataset": "cmc",
-      "disagreement_rate": 0.19,
+      "disagreement_rate": 0.22,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 19,
-          "tie_left": 11,
-          "tie_right": 7,
-          "tie_either": 11
+          "disagreement": 22,
+          "tie_left": 12,
+          "tie_right": 11,
+          "tie_either": 13
         }
       ],
       "valid": 100,
-      "disagreement": 19,
-      "tie_left": 11,
-      "tie_right": 7,
-      "tie_either": 11,
-      "median_abs_delta_c": 0.08137653006136669,
-      "median_abs_delta_u": 0.10244215269602674
+      "disagreement": 22,
+      "tie_left": 12,
+      "tie_right": 11,
+      "tie_either": 13,
+      "median_abs_delta_c": 0.05175992371823604,
+      "median_abs_delta_u": 0.07554671042827493
     },
     {
       "task": "multiclass",
@@ -601,42 +601,42 @@
           "value": null,
           "valid": 100,
           "disagreement": 59,
-          "tie_left": 20,
-          "tie_right": 39,
-          "tie_either": 41
+          "tie_left": 24,
+          "tie_right": 42,
+          "tie_either": 44
         }
       ],
       "valid": 100,
       "disagreement": 59,
-      "tie_left": 20,
-      "tie_right": 39,
-      "tie_either": 41,
-      "median_abs_delta_c": 0.17060498839281574,
-      "median_abs_delta_u": 0.3412099767856315
+      "tie_left": 24,
+      "tie_right": 42,
+      "tie_either": 44,
+      "median_abs_delta_c": 0.17060614585450018,
+      "median_abs_delta_u": 0.34121229170900036
     },
     {
       "task": "multiclass",
       "mode": "explore",
       "dataset": "heat",
-      "disagreement_rate": 0.01,
+      "disagreement_rate": 0.02,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 1,
-          "tie_left": 59,
-          "tie_right": 60,
-          "tie_either": 60
+          "disagreement": 2,
+          "tie_left": 61,
+          "tie_right": 62,
+          "tie_either": 62
         }
       ],
       "valid": 100,
-      "disagreement": 1,
-      "tie_left": 59,
-      "tie_right": 60,
-      "tie_either": 60,
-      "median_abs_delta_c": 0.03690029962884145,
-      "median_abs_delta_u": 0.05865985190261591
+      "disagreement": 2,
+      "tie_left": 61,
+      "tie_right": 62,
+      "tie_either": 62,
+      "median_abs_delta_c": 0.026568792102268535,
+      "median_abs_delta_u": 0.05934532367235368
     },
     {
       "task": "multiclass",
@@ -673,16 +673,16 @@
           "value": null,
           "valid": 100,
           "disagreement": 23,
-          "tie_left": 14,
-          "tie_right": 14,
-          "tie_either": 14
+          "tie_left": 13,
+          "tie_right": 13,
+          "tie_either": 13
         }
       ],
       "valid": 100,
       "disagreement": 23,
-      "tie_left": 14,
-      "tie_right": 14,
-      "tie_either": 14,
+      "tie_left": 13,
+      "tie_right": 13,
+      "tie_either": 13,
       "median_abs_delta_c": 0.037498036012755365,
       "median_abs_delta_u": 0.21145552358545994
     },
@@ -714,25 +714,25 @@
       "task": "multiclass",
       "mode": "explore",
       "dataset": "vowel",
-      "disagreement_rate": 0.25,
+      "disagreement_rate": 0.24,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 25,
+          "disagreement": 24,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 25,
+      "disagreement": 24,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.030067027961383275,
-      "median_abs_delta_u": 0.09356743986604527
+      "median_abs_delta_c": 0.030680787131589504,
+      "median_abs_delta_u": 0.08208505758089704
     },
     {
       "task": "multiclass",
@@ -786,25 +786,25 @@
       "task": "multiclass",
       "mode": "explore",
       "dataset": "wineW",
-      "disagreement_rate": 0.35,
+      "disagreement_rate": 0.1,
       "thresholds": [
         {
           "name": null,
           "value": null,
           "valid": 100,
-          "disagreement": 35,
-          "tie_left": 1,
-          "tie_right": 0,
-          "tie_either": 1
+          "disagreement": 10,
+          "tie_left": 14,
+          "tie_right": 15,
+          "tie_either": 15
         }
       ],
       "valid": 100,
-      "disagreement": 35,
-      "tie_left": 1,
-      "tie_right": 0,
-      "tie_either": 1,
-      "median_abs_delta_c": 0.045228940599317924,
-      "median_abs_delta_u": 0.10067735900853836
+      "disagreement": 10,
+      "tie_left": 14,
+      "tie_right": 15,
+      "tie_either": 15,
+      "median_abs_delta_c": 0.024353209728758263,
+      "median_abs_delta_u": 0.051207209378641094
     },
     {
       "task": "multiclass",
@@ -827,54 +827,54 @@
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.10116389449989144,
-      "median_abs_delta_u": 0.1702876096724679
+      "median_abs_delta_c": 0.10258240792863177,
+      "median_abs_delta_u": 0.15433075366993954
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "abalone",
-      "disagreement_rate": 0.8,
+      "disagreement_rate": 0.79,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 80,
+          "disagreement": 79,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 80,
+      "disagreement": 79,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.25322274230813013,
-      "median_abs_delta_u": 0.5760633193024399
+      "median_abs_delta_c": 0.29157795435037603,
+      "median_abs_delta_u": 0.6643653419558595
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "anacalt",
-      "disagreement_rate": 0.16,
+      "disagreement_rate": 0.17,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 16,
-          "tie_left": 57,
-          "tie_right": 14,
-          "tie_either": 57
+          "disagreement": 17,
+          "tie_left": 72,
+          "tie_right": 28,
+          "tie_either": 72
         }
       ],
       "valid": 100,
-      "disagreement": 16,
-      "tie_left": 57,
-      "tie_right": 14,
-      "tie_either": 57,
+      "disagreement": 17,
+      "tie_left": 72,
+      "tie_right": 28,
+      "tie_either": 72,
       "median_abs_delta_c": 0.9929536019888272,
       "median_abs_delta_u": 1.0
     },
@@ -882,49 +882,49 @@
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "bank8fh",
-      "disagreement_rate": 0.62,
+      "disagreement_rate": 0.69,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 62,
-          "tie_left": 0,
+          "disagreement": 69,
+          "tie_left": 1,
           "tie_right": 0,
-          "tie_either": 0
+          "tie_either": 1
         }
       ],
       "valid": 100,
-      "disagreement": 62,
-      "tie_left": 0,
+      "disagreement": 69,
+      "tie_left": 1,
       "tie_right": 0,
-      "tie_either": 0,
-      "median_abs_delta_c": 0.2709392051853796,
-      "median_abs_delta_u": 0.5486794745029491
+      "tie_either": 1,
+      "median_abs_delta_c": 0.1669161586157778,
+      "median_abs_delta_u": 0.3624985454337975
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "bank8fm",
-      "disagreement_rate": 0.7,
+      "disagreement_rate": 0.78,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 70,
+          "disagreement": 78,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 70,
+      "disagreement": 78,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.14198444952601513,
-      "median_abs_delta_u": 0.38204577460047384
+      "median_abs_delta_c": 0.09733839929116417,
+      "median_abs_delta_u": 0.3696131402636035
     },
     {
       "task": "plain_regression",
@@ -947,32 +947,32 @@
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.1868451354292463,
-      "median_abs_delta_u": 0.4810315676222996
+      "median_abs_delta_c": 0.18141984871585526,
+      "median_abs_delta_u": 0.4970118655829192
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "bank8nm",
-      "disagreement_rate": 0.74,
+      "disagreement_rate": 0.77,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 74,
+          "disagreement": 77,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 74,
+      "disagreement": 77,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.2527748457996379,
-      "median_abs_delta_u": 0.551307937511991
+      "median_abs_delta_c": 0.2184712406089464,
+      "median_abs_delta_u": 0.5122488318180217
     },
     {
       "task": "plain_regression",
@@ -995,152 +995,152 @@
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.003512544724994182,
-      "median_abs_delta_u": 0.01805109622578275
+      "median_abs_delta_c": 0.0026628817309075625,
+      "median_abs_delta_u": 0.004770879701271547
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "concrete",
-      "disagreement_rate": 0.76,
+      "disagreement_rate": 0.8,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 76,
+          "disagreement": 80,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 76,
+      "disagreement": 80,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.2077953572121014,
-      "median_abs_delta_u": 0.4697214393484004
+      "median_abs_delta_c": 0.19714914961945712,
+      "median_abs_delta_u": 0.539828643438803
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "cooling",
-      "disagreement_rate": 0.91,
+      "disagreement_rate": 0.87,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 91,
+          "disagreement": 87,
           "tie_left": 0,
           "tie_right": 9,
           "tie_either": 9
         }
       ],
       "valid": 100,
-      "disagreement": 91,
+      "disagreement": 87,
       "tie_left": 0,
       "tie_right": 9,
       "tie_either": 9,
-      "median_abs_delta_c": 0.6829131797234671,
-      "median_abs_delta_u": 0.9953701421813921
+      "median_abs_delta_c": 0.6337574389854375,
+      "median_abs_delta_u": 0.9882345419591553
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "deltaA",
-      "disagreement_rate": 0.65,
+      "disagreement_rate": 0.63,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 65,
+          "disagreement": 63,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 65,
+      "disagreement": 63,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.24963689179375337,
-      "median_abs_delta_u": 0.6660321971081608
+      "median_abs_delta_c": 0.2876096244659321,
+      "median_abs_delta_u": 0.6848886850681362
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "deltaE",
-      "disagreement_rate": 0.56,
+      "disagreement_rate": 0.67,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 56,
+          "disagreement": 67,
           "tie_left": 3,
-          "tie_right": 1,
-          "tie_either": 4
+          "tie_right": 4,
+          "tie_either": 6
         }
       ],
       "valid": 100,
-      "disagreement": 56,
+      "disagreement": 67,
       "tie_left": 3,
-      "tie_right": 1,
-      "tie_either": 4,
-      "median_abs_delta_c": 0.12970130725568568,
-      "median_abs_delta_u": 0.30852475346182884
+      "tie_right": 4,
+      "tie_either": 6,
+      "median_abs_delta_c": 0.07661095145374519,
+      "median_abs_delta_u": 0.2780245876480188
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "friedm",
-      "disagreement_rate": 0.42,
+      "disagreement_rate": 0.45,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 42,
+          "disagreement": 45,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 42,
+      "disagreement": 45,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.16943534178533842,
-      "median_abs_delta_u": 0.3467834225558306
+      "median_abs_delta_c": 0.1202129450112831,
+      "median_abs_delta_u": 0.3106518951334179
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "heating",
-      "disagreement_rate": 0.79,
+      "disagreement_rate": 0.78,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 79,
-          "tie_left": 0,
-          "tie_right": 7,
-          "tie_either": 7
+          "disagreement": 78,
+          "tie_left": 2,
+          "tie_right": 13,
+          "tie_either": 14
         }
       ],
       "valid": 100,
-      "disagreement": 79,
-      "tie_left": 0,
-      "tie_right": 7,
-      "tie_either": 7,
-      "median_abs_delta_c": 0.4633121265173261,
-      "median_abs_delta_u": 0.9947079157857412
+      "disagreement": 78,
+      "tie_left": 2,
+      "tie_right": 13,
+      "tie_either": 14,
+      "median_abs_delta_c": 0.5591894090068911,
+      "median_abs_delta_u": 0.9905399590277055
     },
     {
       "task": "plain_regression",
@@ -1154,70 +1154,22 @@
           "valid": 100,
           "disagreement": 60,
           "tie_left": 2,
-          "tie_right": 1,
+          "tie_right": 0,
           "tie_either": 2
         }
       ],
       "valid": 100,
       "disagreement": 60,
       "tie_left": 2,
-      "tie_right": 1,
+      "tie_right": 0,
       "tie_either": 2,
-      "median_abs_delta_c": 0.2430565877711171,
-      "median_abs_delta_u": 0.5617353651372488
+      "median_abs_delta_c": 0.2506620940508576,
+      "median_abs_delta_u": 0.5125054537256388
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "kin8fh",
-      "disagreement_rate": 0.51,
-      "thresholds": [
-        {
-          "name": "plain",
-          "value": null,
-          "valid": 100,
-          "disagreement": 51,
-          "tie_left": 0,
-          "tie_right": 0,
-          "tie_either": 0
-        }
-      ],
-      "valid": 100,
-      "disagreement": 51,
-      "tie_left": 0,
-      "tie_right": 0,
-      "tie_either": 0,
-      "median_abs_delta_c": 0.08924508405939069,
-      "median_abs_delta_u": 0.24924232409274474
-    },
-    {
-      "task": "plain_regression",
-      "mode": "conjugate",
-      "dataset": "kin8fm",
-      "disagreement_rate": 0.52,
-      "thresholds": [
-        {
-          "name": "plain",
-          "value": null,
-          "valid": 100,
-          "disagreement": 52,
-          "tie_left": 0,
-          "tie_right": 0,
-          "tie_either": 0
-        }
-      ],
-      "valid": 100,
-      "disagreement": 52,
-      "tie_left": 0,
-      "tie_right": 0,
-      "tie_either": 0,
-      "median_abs_delta_c": 0.09708018571808474,
-      "median_abs_delta_u": 0.26520376252961086
-    },
-    {
-      "task": "plain_regression",
-      "mode": "conjugate",
-      "dataset": "kin8nh",
       "disagreement_rate": 0.53,
       "thresholds": [
         {
@@ -1235,200 +1187,248 @@
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.10287446730760075,
-      "median_abs_delta_u": 0.35322628078062523
+      "median_abs_delta_c": 0.07185997762402929,
+      "median_abs_delta_u": 0.20967815561715966
+    },
+    {
+      "task": "plain_regression",
+      "mode": "conjugate",
+      "dataset": "kin8fm",
+      "disagreement_rate": 0.5,
+      "thresholds": [
+        {
+          "name": "plain",
+          "value": null,
+          "valid": 100,
+          "disagreement": 50,
+          "tie_left": 0,
+          "tie_right": 0,
+          "tie_either": 0
+        }
+      ],
+      "valid": 100,
+      "disagreement": 50,
+      "tie_left": 0,
+      "tie_right": 0,
+      "tie_either": 0,
+      "median_abs_delta_c": 0.11854913022206237,
+      "median_abs_delta_u": 0.2684584409825387
+    },
+    {
+      "task": "plain_regression",
+      "mode": "conjugate",
+      "dataset": "kin8nh",
+      "disagreement_rate": 0.58,
+      "thresholds": [
+        {
+          "name": "plain",
+          "value": null,
+          "valid": 100,
+          "disagreement": 58,
+          "tie_left": 0,
+          "tie_right": 0,
+          "tie_either": 0
+        }
+      ],
+      "valid": 100,
+      "disagreement": 58,
+      "tie_left": 0,
+      "tie_right": 0,
+      "tie_either": 0,
+      "median_abs_delta_c": 0.10941949722748218,
+      "median_abs_delta_u": 0.3529834555414567
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "kin8nm",
-      "disagreement_rate": 0.43,
+      "disagreement_rate": 0.45,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 43,
+          "disagreement": 45,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 43,
+      "disagreement": 45,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.11756994419622946,
-      "median_abs_delta_u": 0.306487425097006
+      "median_abs_delta_c": 0.11068265907072461,
+      "median_abs_delta_u": 0.2418394429738377
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "laser",
-      "disagreement_rate": 0.6,
+      "disagreement_rate": 0.62,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 60,
+          "disagreement": 62,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 60,
+      "disagreement": 62,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.27953566145391906,
-      "median_abs_delta_u": 0.6368461816051758
+      "median_abs_delta_c": 0.222829144738677,
+      "median_abs_delta_u": 0.570092881956784
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "mg",
-      "disagreement_rate": 0.39,
+      "disagreement_rate": 0.4,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 39,
+          "disagreement": 40,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 39,
+      "disagreement": 40,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.08191221092620515,
-      "median_abs_delta_u": 0.25105567743081747
+      "median_abs_delta_c": 0.11209482216258787,
+      "median_abs_delta_u": 0.25761318751823925
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "mortgage",
-      "disagreement_rate": 0.67,
+      "disagreement_rate": 0.73,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 67,
-          "tie_left": 0,
-          "tie_right": 1,
-          "tie_either": 1
+          "disagreement": 73,
+          "tie_left": 3,
+          "tie_right": 2,
+          "tie_either": 3
         }
       ],
       "valid": 100,
-      "disagreement": 67,
-      "tie_left": 0,
-      "tie_right": 1,
-      "tie_either": 1,
-      "median_abs_delta_c": 0.3714841139633549,
-      "median_abs_delta_u": 0.86011391671741
+      "disagreement": 73,
+      "tie_left": 3,
+      "tie_right": 2,
+      "tie_either": 3,
+      "median_abs_delta_c": 0.3522407307404922,
+      "median_abs_delta_u": 0.8513896837092705
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "plastic",
-      "disagreement_rate": 0.07,
+      "disagreement_rate": 0.05,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 7,
+          "disagreement": 5,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 7,
+      "disagreement": 5,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.049588744812879004,
-      "median_abs_delta_u": 0.10208180420422763
+      "median_abs_delta_c": 0.051024170037540006,
+      "median_abs_delta_u": 0.09972895692075759
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "puma8fh",
-      "disagreement_rate": 0.33,
+      "disagreement_rate": 0.48,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 33,
-          "tie_left": 0,
+          "disagreement": 48,
+          "tie_left": 1,
           "tie_right": 0,
-          "tie_either": 0
+          "tie_either": 1
         }
       ],
       "valid": 100,
-      "disagreement": 33,
-      "tie_left": 0,
+      "disagreement": 48,
+      "tie_left": 1,
       "tie_right": 0,
-      "tie_either": 0,
-      "median_abs_delta_c": 0.0321667736750858,
-      "median_abs_delta_u": 0.14509870783864995
+      "tie_either": 1,
+      "median_abs_delta_c": 0.02752757160514485,
+      "median_abs_delta_u": 0.11290755861263066
     },
     {
       "task": "plain_regression",
       "mode": "conjugate",
       "dataset": "puma8fm",
-      "disagreement_rate": 0.3,
+      "disagreement_rate": 0.55,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 30,
+          "disagreement": 55,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 30,
+      "disagreement": 55,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.011680955671672322,
-      "median_abs_delta_u": 0.08041043583097249
+      "median_abs_delta_c": 0.013444117474548656,
+      "median_abs_delta_u": 0.09890262483943424
     },
     {
       "task": "plain_regression",
       "mode": "explore",
       "dataset": "abalone",
-      "disagreement_rate": 0.82,
+      "disagreement_rate": 0.81,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 82,
+          "disagreement": 81,
           "tie_left": 0,
           "tie_right": 0,
           "tie_either": 0
         }
       ],
       "valid": 100,
-      "disagreement": 82,
+      "disagreement": 81,
       "tie_left": 0,
       "tie_right": 0,
       "tie_either": 0,
-      "median_abs_delta_c": 0.38369307697962074,
-      "median_abs_delta_u": 0.8243888127685111
+      "median_abs_delta_c": 0.3810335653101108,
+      "median_abs_delta_u": 0.827640877681534
     },
     {
       "task": "plain_regression",
@@ -1441,16 +1441,16 @@
           "value": null,
           "valid": 100,
           "disagreement": 2,
-          "tie_left": 61,
+          "tie_left": 60,
           "tie_right": 0,
-          "tie_either": 61
+          "tie_either": 60
         }
       ],
       "valid": 100,
       "disagreement": 2,
-      "tie_left": 61,
+      "tie_left": 60,
       "tie_right": 0,
-      "tie_either": 61,
+      "tie_either": 60,
       "median_abs_delta_c": 0.06107720546479367,
       "median_abs_delta_u": 1.0
     },
@@ -1458,25 +1458,25 @@
       "task": "plain_regression",
       "mode": "explore",
       "dataset": "bank8fh",
-      "disagreement_rate": 0.63,
+      "disagreement_rate": 0.62,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 63,
+          "disagreement": 62,
           "tie_left": 1,
           "tie_right": 0,
           "tie_either": 1
         }
       ],
       "valid": 100,
-      "disagreement": 63,
+      "disagreement": 62,
       "tie_left": 1,
       "tie_right": 0,
       "tie_either": 1,
-      "median_abs_delta_c": 0.4523895135314282,
-      "median_abs_delta_u": 0.7754073428918634
+      "median_abs_delta_c": 0.4518413496655247,
+      "median_abs_delta_u": 0.7749032262657221
     },
     {
       "task": "plain_regression",
@@ -1524,7 +1524,7 @@
       "tie_right": 0,
       "tie_either": 0,
       "median_abs_delta_c": 0.297091791766859,
-      "median_abs_delta_u": 0.5517651929863429
+      "median_abs_delta_u": 0.5422458766586766
     },
     {
       "task": "plain_regression",
@@ -1537,16 +1537,16 @@
           "value": null,
           "valid": 100,
           "disagreement": 69,
-          "tie_left": 2,
+          "tie_left": 1,
           "tie_right": 0,
-          "tie_either": 2
+          "tie_either": 1
         }
       ],
       "valid": 100,
       "disagreement": 69,
-      "tie_left": 2,
+      "tie_left": 1,
       "tie_right": 0,
-      "tie_either": 2,
+      "tie_either": 1,
       "median_abs_delta_c": 0.4375352903320435,
       "median_abs_delta_u": 0.7549461633048669
     },
@@ -1602,25 +1602,25 @@
       "task": "plain_regression",
       "mode": "explore",
       "dataset": "cooling",
-      "disagreement_rate": 0.85,
+      "disagreement_rate": 0.83,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 85,
-          "tie_left": 1,
-          "tie_right": 35,
-          "tie_either": 35
+          "disagreement": 83,
+          "tie_left": 0,
+          "tie_right": 28,
+          "tie_either": 28
         }
       ],
       "valid": 100,
-      "disagreement": 85,
-      "tie_left": 1,
-      "tie_right": 35,
-      "tie_either": 35,
-      "median_abs_delta_c": 0.6627888565923141,
-      "median_abs_delta_u": 0.9934182340240701
+      "disagreement": 83,
+      "tie_left": 0,
+      "tie_right": 28,
+      "tie_either": 28,
+      "median_abs_delta_c": 0.5158964190224429,
+      "median_abs_delta_u": 0.98110488264888
     },
     {
       "task": "plain_regression",
@@ -1698,25 +1698,25 @@
       "task": "plain_regression",
       "mode": "explore",
       "dataset": "heating",
-      "disagreement_rate": 0.79,
+      "disagreement_rate": 0.72,
       "thresholds": [
         {
           "name": "plain",
           "value": null,
           "valid": 100,
-          "disagreement": 79,
+          "disagreement": 72,
           "tie_left": 0,
-          "tie_right": 31,
-          "tie_either": 31
+          "tie_right": 24,
+          "tie_either": 24
         }
       ],
       "valid": 100,
-      "disagreement": 79,
+      "disagreement": 72,
       "tie_left": 0,
-      "tie_right": 31,
-      "tie_either": 31,
-      "median_abs_delta_c": 0.45090859880028844,
-      "median_abs_delta_u": 0.9893129790278179
+      "tie_right": 24,
+      "tie_either": 24,
+      "median_abs_delta_c": 0.3438762976825989,
+      "median_abs_delta_u": 0.990128174470367
     },
     {
       "task": "plain_regression",
@@ -1739,8 +1739,8 @@
       "tie_left": 2,
       "tie_right": 0,
       "tie_either": 2,
-      "median_abs_delta_c": 0.37926285346664446,
-      "median_abs_delta_u": 0.7331916988702541
+      "median_abs_delta_c": 0.3624961393695496,
+      "median_abs_delta_u": 0.6691306503511304
     },
     {
       "task": "plain_regression",
@@ -1986,273 +1986,147 @@
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "abalone",
-      "disagreement_rate": 0.15666666666666665,
+      "disagreement_rate": 0.26,
       "thresholds": [
         {
           "name": "p25",
           "value": 8.0,
           "valid": 100,
-          "disagreement": 29,
-          "tie_left": 18,
-          "tie_right": 17,
-          "tie_either": 24
+          "disagreement": 24,
+          "tie_left": 17,
+          "tie_right": 11,
+          "tie_either": 17
         },
         {
           "name": "p50",
           "value": 9.0,
           "valid": 100,
-          "disagreement": 13,
-          "tie_left": 13,
-          "tie_right": 14,
-          "tie_either": 14
+          "disagreement": 34,
+          "tie_left": 22,
+          "tie_right": 19,
+          "tie_either": 27
         },
         {
           "name": "p75",
           "value": 11.0,
           "valid": 100,
-          "disagreement": 5,
-          "tie_left": 12,
-          "tie_right": 12,
-          "tie_either": 12
+          "disagreement": 20,
+          "tie_left": 28,
+          "tie_right": 22,
+          "tie_either": 28
         }
       ],
       "valid": 300,
-      "disagreement": 47,
-      "tie_left": 43,
-      "tie_right": 43,
-      "tie_either": 50,
-      "median_abs_delta_c": 0.07297784041970079,
-      "median_abs_delta_u": 0.14814814814814814
+      "disagreement": 78,
+      "tie_left": 67,
+      "tie_right": 52,
+      "tie_either": 72,
+      "median_abs_delta_c": 0.04017855782561655,
+      "median_abs_delta_u": 0.08932440345483825
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "anacalt",
-      "disagreement_rate": 0.0,
+      "disagreement_rate": 0.32653061224489793,
       "thresholds": [
         {
           "name": "p25",
           "value": 2.08,
           "valid": 100,
           "disagreement": 0,
-          "tie_left": 18,
-          "tie_right": 18,
-          "tie_either": 18
+          "tie_left": 58,
+          "tie_right": 58,
+          "tie_either": 58
         },
         {
           "name": "p50",
           "value": 2.3,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 60,
-          "tie_right": 60,
-          "tie_either": 60
+          "valid": 98,
+          "disagreement": 48,
+          "tie_left": 15,
+          "tie_right": 62,
+          "tie_either": 62
         },
         {
           "name": "p75",
           "value": 2.3,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 60,
-          "tie_right": 60,
-          "tie_either": 60
+          "valid": 98,
+          "disagreement": 48,
+          "tie_left": 15,
+          "tie_right": 62,
+          "tie_either": 62
         }
       ],
-      "valid": 300,
-      "disagreement": 0,
-      "tie_left": 138,
-      "tie_right": 138,
-      "tie_either": 138,
-      "median_abs_delta_c": null,
-      "median_abs_delta_u": null
+      "valid": 296,
+      "disagreement": 96,
+      "tie_left": 88,
+      "tie_right": 182,
+      "tie_either": 182,
+      "median_abs_delta_c": 0.01979638009049773,
+      "median_abs_delta_u": 0.02144607843137255
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "bank8fh",
-      "disagreement_rate": 0.3466666666666667,
+      "disagreement_rate": 0.22666666666666666,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.050481,
           "valid": 100,
-          "disagreement": 58,
-          "tie_left": 29,
-          "tie_right": 13,
-          "tie_either": 34
+          "disagreement": 18,
+          "tie_left": 23,
+          "tie_right": 18,
+          "tie_either": 23
         },
         {
           "name": "p50",
           "value": 0.132415,
           "valid": 100,
-          "disagreement": 41,
-          "tie_left": 53,
-          "tie_right": 27,
-          "tie_either": 55
+          "disagreement": 48,
+          "tie_left": 28,
+          "tie_right": 18,
+          "tie_either": 36
         },
         {
           "name": "p75",
           "value": 0.24982749999999998,
           "valid": 100,
-          "disagreement": 5,
-          "tie_left": 24,
-          "tie_right": 22,
-          "tie_either": 25
+          "disagreement": 2,
+          "tie_left": 52,
+          "tie_right": 52,
+          "tie_either": 52
         }
       ],
       "valid": 300,
-      "disagreement": 104,
-      "tie_left": 106,
-      "tie_right": 62,
-      "tie_either": 114,
-      "median_abs_delta_c": 0.023809523809523836,
-      "median_abs_delta_u": 0.10784313725490202
+      "disagreement": 68,
+      "tie_left": 103,
+      "tie_right": 88,
+      "tie_either": 111,
+      "median_abs_delta_c": 0.029804904417907396,
+      "median_abs_delta_u": 0.06972256138922807
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "bank8fm",
-      "disagreement_rate": 0.11333333333333334,
+      "disagreement_rate": 0.06437074829931973,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.032322,
-          "valid": 100,
-          "disagreement": 32,
-          "tie_left": 22,
-          "tie_right": 19,
-          "tie_either": 25
+          "valid": 91,
+          "disagreement": 0,
+          "tie_left": 13,
+          "tie_right": 13,
+          "tie_either": 13
         },
         {
           "name": "p50",
           "value": 0.11713,
-          "valid": 100,
-          "disagreement": 2,
-          "tie_left": 25,
-          "tie_right": 26,
-          "tie_either": 26
-        },
-        {
-          "name": "p75",
-          "value": 0.25080375,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 20,
-          "tie_right": 20,
-          "tie_either": 20
-        }
-      ],
-      "valid": 300,
-      "disagreement": 34,
-      "tie_left": 67,
-      "tie_right": 65,
-      "tie_either": 71,
-      "median_abs_delta_c": 0.03478835978835976,
-      "median_abs_delta_u": 0.08055555555555555
-    },
-    {
-      "task": "thresholded_regression",
-      "mode": "conjugate",
-      "dataset": "bank8nh",
-      "disagreement_rate": 0.6733333333333333,
-      "thresholds": [
-        {
-          "name": "p25",
-          "value": 0.01197025,
-          "valid": 100,
-          "disagreement": 81,
-          "tie_left": 48,
-          "tie_right": 26,
-          "tie_either": 55
-        },
-        {
-          "name": "p50",
-          "value": 0.0383055,
-          "valid": 100,
-          "disagreement": 48,
-          "tie_left": 16,
-          "tie_right": 13,
-          "tie_either": 20
-        },
-        {
-          "name": "p75",
-          "value": 0.0984865,
-          "valid": 100,
-          "disagreement": 73,
-          "tie_left": 36,
-          "tie_right": 9,
-          "tie_either": 38
-        }
-      ],
-      "valid": 300,
-      "disagreement": 202,
-      "tie_left": 100,
-      "tie_right": 48,
-      "tie_either": 113,
-      "median_abs_delta_c": 0.05216342611228167,
-      "median_abs_delta_u": 0.09193121693121686
-    },
-    {
-      "task": "thresholded_regression",
-      "mode": "conjugate",
-      "dataset": "bank8nm",
-      "disagreement_rate": 0.18666666666666668,
-      "thresholds": [
-        {
-          "name": "p25",
-          "value": 0.00499275,
-          "valid": 100,
-          "disagreement": 12,
-          "tie_left": 11,
-          "tie_right": 8,
-          "tie_either": 11
-        },
-        {
-          "name": "p50",
-          "value": 0.01582,
-          "valid": 100,
-          "disagreement": 40,
-          "tie_left": 30,
-          "tie_right": 16,
-          "tie_either": 33
-        },
-        {
-          "name": "p75",
-          "value": 0.05567825,
-          "valid": 100,
-          "disagreement": 4,
-          "tie_left": 10,
-          "tie_right": 12,
-          "tie_either": 12
-        }
-      ],
-      "valid": 300,
-      "disagreement": 56,
-      "tie_left": 51,
-      "tie_right": 36,
-      "tie_either": 56,
-      "median_abs_delta_c": 0.026321799703094784,
-      "median_abs_delta_u": 0.05388007054673727
-    },
-    {
-      "task": "thresholded_regression",
-      "mode": "conjugate",
-      "dataset": "comp",
-      "disagreement_rate": 0.11666666666666665,
-      "thresholds": [
-        {
-          "name": "p25",
-          "value": 81.0,
-          "valid": 100,
-          "disagreement": 29,
-          "tie_left": 34,
-          "tie_right": 30,
-          "tie_either": 37
-        },
-        {
-          "name": "p50",
-          "value": 89.0,
-          "valid": 100,
+          "valid": 98,
           "disagreement": 3,
           "tie_left": 24,
           "tie_right": 24,
@@ -2260,469 +2134,637 @@
         },
         {
           "name": "p75",
-          "value": 94.0,
+          "value": 0.25080375,
+          "valid": 80,
+          "disagreement": 13,
+          "tie_left": 28,
+          "tie_right": 27,
+          "tie_either": 28
+        }
+      ],
+      "valid": 269,
+      "disagreement": 16,
+      "tie_left": 65,
+      "tie_right": 64,
+      "tie_either": 65,
+      "median_abs_delta_c": 0.08598901098901104,
+      "median_abs_delta_u": 0.15333333333333332
+    },
+    {
+      "task": "thresholded_regression",
+      "mode": "conjugate",
+      "dataset": "bank8nh",
+      "disagreement_rate": 0.48666666666666664,
+      "thresholds": [
+        {
+          "name": "p25",
+          "value": 0.01197025,
           "valid": 100,
-          "disagreement": 3,
-          "tie_left": 11,
-          "tie_right": 11,
-          "tie_either": 11
+          "disagreement": 70,
+          "tie_left": 46,
+          "tie_right": 25,
+          "tie_either": 51
+        },
+        {
+          "name": "p50",
+          "value": 0.0383055,
+          "valid": 100,
+          "disagreement": 50,
+          "tie_left": 26,
+          "tie_right": 12,
+          "tie_either": 33
+        },
+        {
+          "name": "p75",
+          "value": 0.0984865,
+          "valid": 100,
+          "disagreement": 26,
+          "tie_left": 37,
+          "tie_right": 31,
+          "tie_either": 41
         }
       ],
       "valid": 300,
-      "disagreement": 35,
-      "tie_left": 69,
-      "tie_right": 65,
-      "tie_either": 72,
-      "median_abs_delta_c": 0.014833539788167736,
-      "median_abs_delta_u": 0.032953466286799626
+      "disagreement": 146,
+      "tie_left": 109,
+      "tie_right": 68,
+      "tie_either": 125,
+      "median_abs_delta_c": 0.033333333333333326,
+      "median_abs_delta_u": 0.0757575757575758
+    },
+    {
+      "task": "thresholded_regression",
+      "mode": "conjugate",
+      "dataset": "bank8nm",
+      "disagreement_rate": 0.09791666666666667,
+      "thresholds": [
+        {
+          "name": "p25",
+          "value": 0.00499275,
+          "valid": 100,
+          "disagreement": 12,
+          "tie_left": 18,
+          "tie_right": 18,
+          "tie_either": 18
+        },
+        {
+          "name": "p50",
+          "value": 0.01582,
+          "valid": 100,
+          "disagreement": 8,
+          "tie_left": 31,
+          "tie_right": 31,
+          "tie_either": 31
+        },
+        {
+          "name": "p75",
+          "value": 0.05567825,
+          "valid": 96,
+          "disagreement": 9,
+          "tie_left": 31,
+          "tie_right": 31,
+          "tie_either": 31
+        }
+      ],
+      "valid": 296,
+      "disagreement": 29,
+      "tie_left": 80,
+      "tie_right": 80,
+      "tie_either": 80,
+      "median_abs_delta_c": 0.0277777777777779,
+      "median_abs_delta_u": 0.04831349206349189
+    },
+    {
+      "task": "thresholded_regression",
+      "mode": "conjugate",
+      "dataset": "comp",
+      "disagreement_rate": 0.1391231702444517,
+      "thresholds": [
+        {
+          "name": "p25",
+          "value": 81.0,
+          "valid": 98,
+          "disagreement": 28,
+          "tie_left": 43,
+          "tie_right": 33,
+          "tie_either": 43
+        },
+        {
+          "name": "p50",
+          "value": 89.0,
+          "valid": 95,
+          "disagreement": 7,
+          "tie_left": 38,
+          "tie_right": 38,
+          "tie_either": 38
+        },
+        {
+          "name": "p75",
+          "value": 94.0,
+          "valid": 69,
+          "disagreement": 4,
+          "tie_left": 29,
+          "tie_right": 29,
+          "tie_either": 29
+        }
+      ],
+      "valid": 262,
+      "disagreement": 39,
+      "tie_left": 110,
+      "tie_right": 100,
+      "tie_either": 110,
+      "median_abs_delta_c": 0.022076263455573786,
+      "median_abs_delta_u": 0.041534391534391424
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "concrete",
-      "disagreement_rate": 0.05666666666666667,
+      "disagreement_rate": 0.07027777777777779,
       "thresholds": [
         {
           "name": "p25",
           "value": 23.7925,
           "valid": 100,
-          "disagreement": 13,
-          "tie_left": 7,
-          "tie_right": 7,
-          "tie_either": 7
+          "disagreement": 10,
+          "tie_left": 22,
+          "tie_right": 19,
+          "tie_either": 23
         },
         {
           "name": "p50",
           "value": 34.525000000000006,
           "valid": 100,
-          "disagreement": 3,
-          "tie_left": 17,
-          "tie_right": 16,
-          "tie_either": 17
+          "disagreement": 9,
+          "tie_left": 49,
+          "tie_right": 47,
+          "tie_either": 49
         },
         {
           "name": "p75",
           "value": 46.135000000000005,
-          "valid": 100,
-          "disagreement": 1,
-          "tie_left": 19,
-          "tie_right": 19,
-          "tie_either": 19
+          "valid": 96,
+          "disagreement": 2,
+          "tie_left": 42,
+          "tie_right": 42,
+          "tie_either": 42
         }
       ],
-      "valid": 300,
-      "disagreement": 17,
-      "tie_left": 43,
-      "tie_right": 42,
-      "tie_either": 43,
-      "median_abs_delta_c": 0.05246265172735759,
-      "median_abs_delta_u": 0.0810023310023309
+      "valid": 296,
+      "disagreement": 21,
+      "tie_left": 113,
+      "tie_right": 108,
+      "tie_either": 114,
+      "median_abs_delta_c": 0.03446806094331578,
+      "median_abs_delta_u": 0.08531746031746024
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "cooling",
-      "disagreement_rate": 0.3933333333333333,
+      "disagreement_rate": 0.14040722314354154,
       "thresholds": [
         {
           "name": "p25",
           "value": 15.64,
           "valid": 100,
-          "disagreement": 63,
-          "tie_left": 58,
-          "tie_right": 54,
-          "tie_either": 70
+          "disagreement": 11,
+          "tie_left": 93,
+          "tie_right": 89,
+          "tie_either": 93
         },
         {
           "name": "p50",
           "value": 21.7,
-          "valid": 100,
-          "disagreement": 52,
-          "tie_left": 62,
-          "tie_right": 71,
-          "tie_either": 82
+          "valid": 81,
+          "disagreement": 24,
+          "tie_left": 36,
+          "tie_right": 37,
+          "tie_either": 39
         },
         {
           "name": "p75",
           "value": 32.9525,
-          "valid": 100,
-          "disagreement": 3,
-          "tie_left": 40,
-          "tie_right": 40,
-          "tie_either": 40
+          "valid": 67,
+          "disagreement": 1,
+          "tie_left": 34,
+          "tie_right": 34,
+          "tie_either": 34
         }
       ],
-      "valid": 300,
-      "disagreement": 118,
-      "tie_left": 160,
-      "tie_right": 165,
-      "tie_either": 192,
-      "median_abs_delta_c": 0.032976986781334615,
-      "median_abs_delta_u": 0.03726436606871389
+      "valid": 248,
+      "disagreement": 36,
+      "tie_left": 163,
+      "tie_right": 160,
+      "tie_either": 166,
+      "median_abs_delta_c": 0.29166666666666663,
+      "median_abs_delta_u": 0.4565217391304348
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "deltaA",
-      "disagreement_rate": 0.21000000000000005,
+      "disagreement_rate": 0.21333333333333337,
       "thresholds": [
         {
           "name": "p25",
           "value": -0.0002,
           "valid": 100,
-          "disagreement": 55,
-          "tie_left": 8,
-          "tie_right": 17,
-          "tie_either": 22
+          "disagreement": 56,
+          "tie_left": 7,
+          "tie_right": 21,
+          "tie_either": 25
         },
         {
           "name": "p50",
           "value": -0.0001,
           "valid": 100,
-          "disagreement": 2,
-          "tie_left": 15,
-          "tie_right": 15,
-          "tie_either": 15
+          "disagreement": 1,
+          "tie_left": 20,
+          "tie_right": 20,
+          "tie_either": 20
         },
         {
           "name": "p75",
           "value": 0.0002,
           "valid": 100,
-          "disagreement": 6,
-          "tie_left": 4,
-          "tie_right": 4,
-          "tie_either": 5
+          "disagreement": 7,
+          "tie_left": 20,
+          "tie_right": 19,
+          "tie_either": 20
         }
       ],
       "valid": 300,
-      "disagreement": 63,
-      "tie_left": 27,
-      "tie_right": 36,
-      "tie_either": 42,
-      "median_abs_delta_c": 0.08333333333333326,
-      "median_abs_delta_u": 0.20606060606060617
+      "disagreement": 64,
+      "tie_left": 47,
+      "tie_right": 60,
+      "tie_either": 65,
+      "median_abs_delta_c": 0.09230769230769231,
+      "median_abs_delta_u": 0.23929773929773923
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "deltaE",
-      "disagreement_rate": 0.13,
+      "disagreement_rate": 0.0948299319727891,
       "thresholds": [
         {
           "name": "p25",
           "value": -0.002,
-          "valid": 100,
-          "disagreement": 33,
-          "tie_left": 17,
-          "tie_right": 18,
-          "tie_either": 25
+          "valid": 98,
+          "disagreement": 22,
+          "tie_left": 23,
+          "tie_right": 16,
+          "tie_either": 26
         },
         {
           "name": "p50",
           "value": 0.001,
           "valid": 100,
           "disagreement": 3,
-          "tie_left": 21,
-          "tie_right": 21,
-          "tie_either": 21
+          "tie_left": 17,
+          "tie_right": 17,
+          "tie_either": 17
         },
         {
           "name": "p75",
           "value": 0.001,
           "valid": 100,
           "disagreement": 3,
-          "tie_left": 21,
-          "tie_right": 21,
-          "tie_either": 21
+          "tie_left": 17,
+          "tie_right": 17,
+          "tie_either": 17
         }
       ],
-      "valid": 300,
-      "disagreement": 39,
-      "tie_left": 59,
-      "tie_right": 60,
-      "tie_either": 67,
-      "median_abs_delta_c": 0.014814814814814947,
-      "median_abs_delta_u": 0.0625
+      "valid": 298,
+      "disagreement": 28,
+      "tie_left": 57,
+      "tie_right": 50,
+      "tie_either": 60,
+      "median_abs_delta_c": 0.014979018427294266,
+      "median_abs_delta_u": 0.04972619972619985
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "friedm",
-      "disagreement_rate": 0.04,
+      "disagreement_rate": 0.06,
       "thresholds": [
         {
           "name": "p25",
           "value": 10.880512135,
           "valid": 100,
-          "disagreement": 9,
-          "tie_left": 2,
-          "tie_right": 2,
-          "tie_either": 2
+          "disagreement": 15,
+          "tie_left": 12,
+          "tie_right": 10,
+          "tie_either": 12
         },
         {
           "name": "p50",
           "value": 14.69637066,
           "valid": 100,
           "disagreement": 3,
-          "tie_left": 13,
-          "tie_right": 13,
-          "tie_either": 13
+          "tie_left": 28,
+          "tie_right": 28,
+          "tie_either": 28
         },
         {
           "name": "p75",
           "value": 18.4534467125,
           "valid": 100,
           "disagreement": 0,
-          "tie_left": 21,
-          "tie_right": 21,
-          "tie_either": 21
+          "tie_left": 82,
+          "tie_right": 82,
+          "tie_either": 82
         }
       ],
       "valid": 300,
-      "disagreement": 12,
-      "tie_left": 36,
-      "tie_right": 36,
-      "tie_either": 36,
-      "median_abs_delta_c": 0.03386269146405971,
-      "median_abs_delta_u": 0.06410934744268076
+      "disagreement": 18,
+      "tie_left": 122,
+      "tie_right": 120,
+      "tie_either": 122,
+      "median_abs_delta_c": 0.029890446119929248,
+      "median_abs_delta_u": 0.09126984126984117
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "heating",
-      "disagreement_rate": 0.33666666666666667,
+      "disagreement_rate": 0.2256346406585045,
       "thresholds": [
         {
           "name": "p25",
           "value": 13.0,
-          "valid": 100,
-          "disagreement": 53,
-          "tie_left": 54,
-          "tie_right": 41,
-          "tie_either": 62
+          "valid": 61,
+          "disagreement": 5,
+          "tie_left": 31,
+          "tie_right": 31,
+          "tie_either": 31
         },
         {
           "name": "p50",
           "value": 18.595,
-          "valid": 100,
-          "disagreement": 48,
-          "tie_left": 51,
-          "tie_right": 42,
-          "tie_either": 58
+          "valid": 79,
+          "disagreement": 47,
+          "tie_left": 27,
+          "tie_right": 20,
+          "tie_either": 33
         },
         {
           "name": "p75",
           "value": 31.555,
-          "valid": 100,
+          "valid": 49,
           "disagreement": 0,
-          "tie_left": 50,
-          "tie_right": 50,
-          "tie_either": 50
+          "tie_left": 32,
+          "tie_right": 32,
+          "tie_either": 32
         }
       ],
-      "valid": 300,
-      "disagreement": 101,
-      "tie_left": 155,
-      "tie_right": 133,
-      "tie_either": 170,
-      "median_abs_delta_c": 0.03179650238473768,
-      "median_abs_delta_u": 0.034722222222222224
+      "valid": 189,
+      "disagreement": 52,
+      "tie_left": 90,
+      "tie_right": 83,
+      "tie_either": 96,
+      "median_abs_delta_c": 0.14722222222222214,
+      "median_abs_delta_u": 0.3333333333333334
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "housing",
-      "disagreement_rate": 0.18999999999999997,
+      "disagreement_rate": 0.12,
       "thresholds": [
         {
           "name": "p25",
           "value": 119600.0,
           "valid": 100,
-          "disagreement": 36,
-          "tie_left": 12,
-          "tie_right": 7,
-          "tie_either": 14
+          "disagreement": 13,
+          "tie_left": 13,
+          "tie_right": 15,
+          "tie_either": 18
         },
         {
           "name": "p50",
           "value": 179800.0,
           "valid": 100,
-          "disagreement": 12,
-          "tie_left": 20,
-          "tie_right": 18,
-          "tie_either": 21
+          "disagreement": 9,
+          "tie_left": 15,
+          "tie_right": 14,
+          "tie_either": 15
         },
         {
           "name": "p75",
           "value": 264925.0,
           "valid": 100,
-          "disagreement": 9,
-          "tie_left": 41,
-          "tie_right": 39,
-          "tie_either": 42
+          "disagreement": 14,
+          "tie_left": 57,
+          "tie_right": 48,
+          "tie_either": 57
         }
       ],
       "valid": 300,
-      "disagreement": 57,
-      "tie_left": 73,
-      "tie_right": 64,
-      "tie_either": 77,
-      "median_abs_delta_c": 0.08750000000000002,
-      "median_abs_delta_u": 0.14182630906768837
+      "disagreement": 36,
+      "tie_left": 85,
+      "tie_right": 77,
+      "tie_either": 90,
+      "median_abs_delta_c": 0.021212121212121238,
+      "median_abs_delta_u": 0.06190476190476191
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "kin8fh",
-      "disagreement_rate": 0.3566666666666667,
+      "disagreement_rate": 0.08333333333333333,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.8428129249999999,
           "valid": 100,
-          "disagreement": 31,
+          "disagreement": 21,
           "tie_left": 38,
-          "tie_right": 32,
-          "tie_either": 38
+          "tie_right": 33,
+          "tie_either": 39
         },
         {
           "name": "p50",
           "value": 0.9005272099999999,
           "valid": 100,
-          "disagreement": 2,
-          "tie_left": 13,
-          "tie_right": 13,
-          "tie_either": 13
+          "disagreement": 3,
+          "tie_left": 49,
+          "tie_right": 49,
+          "tie_either": 49
         },
         {
           "name": "p75",
           "value": 0.9565622225,
           "valid": 100,
-          "disagreement": 74,
-          "tie_left": 25,
-          "tie_right": 25,
-          "tie_either": 37
+          "disagreement": 1,
+          "tie_left": 84,
+          "tie_right": 84,
+          "tie_either": 84
         }
       ],
       "valid": 300,
-      "disagreement": 107,
-      "tie_left": 76,
-      "tie_right": 70,
-      "tie_either": 88,
-      "median_abs_delta_c": 0.010918740757450585,
-      "median_abs_delta_u": 0.01901921201884138
+      "disagreement": 25,
+      "tie_left": 171,
+      "tie_right": 166,
+      "tie_either": 172,
+      "median_abs_delta_c": 0.0454545454545453,
+      "median_abs_delta_u": 0.07777777777777772
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "kin8fm",
-      "disagreement_rate": 0.12666666666666668,
+      "disagreement_rate": 0.08637303265210243,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.853031085,
-          "valid": 100,
-          "disagreement": 28,
-          "tie_left": 7,
-          "tie_right": 5,
-          "tie_either": 7
+          "valid": 86,
+          "disagreement": 11,
+          "tie_left": 20,
+          "tie_right": 19,
+          "tie_either": 20
         },
         {
           "name": "p50",
           "value": 0.9057904349999999,
-          "valid": 100,
-          "disagreement": 5,
-          "tie_left": 22,
-          "tie_right": 22,
-          "tie_either": 22
+          "valid": 99,
+          "disagreement": 12,
+          "tie_left": 38,
+          "tie_right": 36,
+          "tie_either": 38
         },
         {
           "name": "p75",
           "value": 0.953889315,
           "valid": 100,
-          "disagreement": 5,
-          "tie_left": 12,
-          "tie_right": 12,
-          "tie_either": 12
+          "disagreement": 1,
+          "tie_left": 86,
+          "tie_right": 86,
+          "tie_either": 86
         }
       ],
-      "valid": 300,
-      "disagreement": 38,
-      "tie_left": 41,
-      "tie_right": 39,
-      "tie_either": 41,
-      "median_abs_delta_c": 0.03823518873054483,
-      "median_abs_delta_u": 0.057466155387611274
+      "valid": 285,
+      "disagreement": 24,
+      "tie_left": 144,
+      "tie_right": 141,
+      "tie_either": 144,
+      "median_abs_delta_c": 0.04859519214357905,
+      "median_abs_delta_u": 0.09169169169169172
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "kin8nh",
-      "disagreement_rate": 0.36000000000000004,
+      "disagreement_rate": 0.2933333333333334,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.518385935,
           "valid": 100,
-          "disagreement": 40,
-          "tie_left": 15,
-          "tie_right": 17,
-          "tie_either": 18
+          "disagreement": 20,
+          "tie_left": 31,
+          "tie_right": 30,
+          "tie_either": 33
         },
         {
           "name": "p50",
           "value": 0.706151875,
           "valid": 100,
-          "disagreement": 65,
-          "tie_left": 61,
-          "tie_right": 29,
-          "tie_either": 62
+          "disagreement": 64,
+          "tie_left": 67,
+          "tie_right": 35,
+          "tie_either": 68
         },
         {
           "name": "p75",
           "value": 0.90322095,
           "valid": 100,
-          "disagreement": 3,
-          "tie_left": 9,
-          "tie_right": 8,
-          "tie_either": 9
+          "disagreement": 4,
+          "tie_left": 48,
+          "tie_right": 48,
+          "tie_either": 48
         }
       ],
       "valid": 300,
-      "disagreement": 108,
-      "tie_left": 85,
-      "tie_right": 54,
-      "tie_either": 89,
-      "median_abs_delta_c": 0.03749999999999998,
-      "median_abs_delta_u": 0.1098039215686275
+      "disagreement": 88,
+      "tie_left": 146,
+      "tie_right": 113,
+      "tie_either": 149,
+      "median_abs_delta_c": 0.03749999999999987,
+      "median_abs_delta_u": 0.10490196078431374
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "kin8nm",
-      "disagreement_rate": 0.11333333333333334,
+      "disagreement_rate": 0.10343434343434343,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.5236708325,
           "valid": 100,
           "disagreement": 20,
-          "tie_left": 13,
-          "tie_right": 10,
-          "tie_either": 13
+          "tie_left": 14,
+          "tie_right": 11,
+          "tie_either": 14
         },
         {
           "name": "p50",
           "value": 0.70870763,
           "valid": 100,
-          "disagreement": 14,
-          "tie_left": 19,
-          "tie_right": 18,
-          "tie_either": 19
+          "disagreement": 8,
+          "tie_left": 30,
+          "tie_right": 31,
+          "tie_either": 32
         },
         {
           "name": "p75",
           "value": 0.9013025375,
+          "valid": 99,
+          "disagreement": 3,
+          "tie_left": 48,
+          "tie_right": 48,
+          "tie_either": 49
+        }
+      ],
+      "valid": 299,
+      "disagreement": 31,
+      "tie_left": 92,
+      "tie_right": 90,
+      "tie_either": 95,
+      "median_abs_delta_c": 0.03535612535612531,
+      "median_abs_delta_u": 0.06060606060606055
+    },
+    {
+      "task": "thresholded_regression",
+      "mode": "conjugate",
+      "dataset": "laser",
+      "disagreement_rate": 0.17,
+      "thresholds": [
+        {
+          "name": "p25",
+          "value": 22.0,
+          "valid": 100,
+          "disagreement": 38,
+          "tie_left": 26,
+          "tie_right": 19,
+          "tie_either": 28
+        },
+        {
+          "name": "p50",
+          "value": 45.0,
+          "valid": 100,
+          "disagreement": 13,
+          "tie_left": 13,
+          "tie_right": 12,
+          "tie_either": 13
+        },
+        {
+          "name": "p75",
+          "value": 80.0,
           "valid": 100,
           "disagreement": 0,
           "tie_left": 29,
@@ -2731,204 +2773,162 @@
         }
       ],
       "valid": 300,
-      "disagreement": 34,
-      "tie_left": 61,
-      "tie_right": 57,
-      "tie_either": 61,
-      "median_abs_delta_c": 0.04039416618363989,
-      "median_abs_delta_u": 0.0978163868772744
+      "disagreement": 51,
+      "tie_left": 68,
+      "tie_right": 60,
+      "tie_either": 70,
+      "median_abs_delta_c": 0.026862026862026864,
+      "median_abs_delta_u": 0.05765879001173118
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
-      "dataset": "laser",
-      "disagreement_rate": 0.16,
+      "dataset": "mg",
+      "disagreement_rate": 0.18666666666666668,
       "thresholds": [
         {
           "name": "p25",
-          "value": 22.0,
+          "value": 0.74633801,
           "valid": 100,
-          "disagreement": 35,
-          "tie_left": 4,
-          "tie_right": 6,
-          "tie_either": 8
+          "disagreement": 46,
+          "tie_left": 48,
+          "tie_right": 20,
+          "tie_either": 48
         },
         {
           "name": "p50",
-          "value": 45.0,
+          "value": 0.97259709,
           "valid": 100,
-          "disagreement": 13,
-          "tie_left": 4,
-          "tie_right": 3,
-          "tie_either": 4
+          "disagreement": 10,
+          "tie_left": 28,
+          "tie_right": 29,
+          "tie_either": 30
         },
         {
           "name": "p75",
-          "value": 80.0,
+          "value": 1.1211038,
           "valid": 100,
+          "disagreement": 0,
+          "tie_left": 96,
+          "tie_right": 96,
+          "tie_either": 96
+        }
+      ],
+      "valid": 300,
+      "disagreement": 56,
+      "tie_left": 172,
+      "tie_right": 145,
+      "tie_either": 174,
+      "median_abs_delta_c": 0.14166666666666672,
+      "median_abs_delta_u": 0.24123931623931624
+    },
+    {
+      "task": "thresholded_regression",
+      "mode": "conjugate",
+      "dataset": "mortgage",
+      "disagreement_rate": 0.0,
+      "thresholds": [
+        {
+          "name": "p25",
+          "value": 5.44,
+          "valid": 65,
+          "disagreement": 0,
+          "tie_left": 10,
+          "tie_right": 10,
+          "tie_either": 10
+        },
+        {
+          "name": "p50",
+          "value": 6.640000000000001,
+          "valid": 94,
+          "disagreement": 0,
+          "tie_left": 12,
+          "tie_right": 12,
+          "tie_either": 12
+        },
+        {
+          "name": "p75",
+          "value": 8.9575,
+          "valid": 65,
           "disagreement": 0,
           "tie_left": 11,
           "tie_right": 11,
           "tie_either": 11
         }
       ],
-      "valid": 300,
-      "disagreement": 48,
-      "tie_left": 19,
-      "tie_right": 20,
-      "tie_either": 23,
-      "median_abs_delta_c": 0.023382940892452617,
-      "median_abs_delta_u": 0.0479987037004581
-    },
-    {
-      "task": "thresholded_regression",
-      "mode": "conjugate",
-      "dataset": "mg",
-      "disagreement_rate": 0.42333333333333334,
-      "thresholds": [
-        {
-          "name": "p25",
-          "value": 0.74633801,
-          "valid": 100,
-          "disagreement": 43,
-          "tie_left": 7,
-          "tie_right": 12,
-          "tie_either": 12
-        },
-        {
-          "name": "p50",
-          "value": 0.97259709,
-          "valid": 100,
-          "disagreement": 21,
-          "tie_left": 16,
-          "tie_right": 17,
-          "tie_either": 19
-        },
-        {
-          "name": "p75",
-          "value": 1.1211038,
-          "valid": 100,
-          "disagreement": 63,
-          "tie_left": 48,
-          "tie_right": 28,
-          "tie_either": 55
-        }
-      ],
-      "valid": 300,
-      "disagreement": 127,
-      "tie_left": 71,
-      "tie_right": 57,
-      "tie_either": 86,
-      "median_abs_delta_c": 0.006596731343181617,
-      "median_abs_delta_u": 0.029393196672608313
-    },
-    {
-      "task": "thresholded_regression",
-      "mode": "conjugate",
-      "dataset": "mortgage",
-      "disagreement_rate": 0.15666666666666668,
-      "thresholds": [
-        {
-          "name": "p25",
-          "value": 5.44,
-          "valid": 100,
-          "disagreement": 43,
-          "tie_left": 10,
-          "tie_right": 11,
-          "tie_either": 12
-        },
-        {
-          "name": "p50",
-          "value": 6.640000000000001,
-          "valid": 100,
-          "disagreement": 2,
-          "tie_left": 20,
-          "tie_right": 21,
-          "tie_either": 21
-        },
-        {
-          "name": "p75",
-          "value": 8.9575,
-          "valid": 100,
-          "disagreement": 2,
-          "tie_left": 6,
-          "tie_right": 6,
-          "tie_either": 6
-        }
-      ],
-      "valid": 300,
-      "disagreement": 47,
-      "tie_left": 36,
-      "tie_right": 38,
-      "tie_either": 39,
-      "median_abs_delta_c": 0.02202982202982203,
-      "median_abs_delta_u": 0.023893065998329164
+      "valid": 224,
+      "disagreement": 0,
+      "tie_left": 33,
+      "tie_right": 33,
+      "tie_either": 33,
+      "median_abs_delta_c": null,
+      "median_abs_delta_u": null
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "plastic",
-      "disagreement_rate": 0.07666666666666667,
+      "disagreement_rate": 0.16,
       "thresholds": [
         {
           "name": "p25",
           "value": 12.0,
           "valid": 100,
-          "disagreement": 23,
-          "tie_left": 5,
-          "tie_right": 5,
-          "tie_either": 5
+          "disagreement": 46,
+          "tie_left": 14,
+          "tie_right": 14,
+          "tie_either": 14
         },
         {
           "name": "p50",
           "value": 14.0,
           "valid": 100,
           "disagreement": 0,
-          "tie_left": 5,
-          "tie_right": 5,
-          "tie_either": 5
+          "tie_left": 11,
+          "tie_right": 11,
+          "tie_either": 11
         },
         {
           "name": "p75",
           "value": 18.0,
           "valid": 100,
-          "disagreement": 0,
-          "tie_left": 1,
-          "tie_right": 1,
-          "tie_either": 1
+          "disagreement": 2,
+          "tie_left": 37,
+          "tie_right": 37,
+          "tie_either": 37
         }
       ],
       "valid": 300,
-      "disagreement": 23,
-      "tie_left": 11,
-      "tie_right": 11,
-      "tie_either": 11,
-      "median_abs_delta_c": 0.018690929609253892,
-      "median_abs_delta_u": 0.04126984126984112
+      "disagreement": 48,
+      "tie_left": 62,
+      "tie_right": 62,
+      "tie_either": 62,
+      "median_abs_delta_c": 0.005050505050505083,
+      "median_abs_delta_u": 0.03333333333333355
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "puma8fh",
-      "disagreement_rate": 0.2333333333333333,
+      "disagreement_rate": 0.23802721088435375,
       "thresholds": [
         {
           "name": "p25",
           "value": -2.06953615,
-          "valid": 100,
-          "disagreement": 43,
-          "tie_left": 26,
-          "tie_right": 16,
-          "tie_either": 33
+          "valid": 98,
+          "disagreement": 20,
+          "tie_left": 14,
+          "tie_right": 15,
+          "tie_either": 19
         },
         {
           "name": "p50",
           "value": 2.63828615,
           "valid": 100,
-          "disagreement": 27,
-          "tie_left": 17,
-          "tie_right": 13,
-          "tie_either": 18
+          "disagreement": 51,
+          "tie_left": 45,
+          "tie_right": 18,
+          "tie_either": 48
         },
         {
           "name": "p75",
@@ -2940,433 +2940,433 @@
           "tie_either": 32
         }
       ],
-      "valid": 300,
-      "disagreement": 70,
-      "tie_left": 75,
-      "tie_right": 61,
-      "tie_either": 83,
-      "median_abs_delta_c": 0.040692809955355874,
-      "median_abs_delta_u": 0.11098006454043596
+      "valid": 298,
+      "disagreement": 71,
+      "tie_left": 91,
+      "tie_right": 65,
+      "tie_either": 99,
+      "median_abs_delta_c": 0.04832113929791115,
+      "median_abs_delta_u": 0.10893246187363836
     },
     {
       "task": "thresholded_regression",
       "mode": "conjugate",
       "dataset": "puma8fm",
-      "disagreement_rate": 0.049999999999999996,
+      "disagreement_rate": 0.023992673992673994,
       "thresholds": [
         {
           "name": "p25",
           "value": -1.482619475,
           "valid": 100,
-          "disagreement": 11,
-          "tie_left": 7,
-          "tie_right": 9,
-          "tie_either": 9
+          "disagreement": 5,
+          "tie_left": 21,
+          "tie_right": 20,
+          "tie_either": 21
         },
         {
           "name": "p50",
           "value": 2.59345015,
           "valid": 100,
-          "disagreement": 4,
-          "tie_left": 19,
-          "tie_right": 21,
-          "tie_either": 21
+          "disagreement": 0,
+          "tie_left": 65,
+          "tie_right": 65,
+          "tie_either": 65
         },
         {
           "name": "p75",
           "value": 6.538900625,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 18,
-          "tie_right": 18,
-          "tie_either": 18
+          "valid": 91,
+          "disagreement": 2,
+          "tie_left": 24,
+          "tie_right": 24,
+          "tie_either": 24
         }
       ],
-      "valid": 300,
-      "disagreement": 15,
-      "tie_left": 44,
-      "tie_right": 48,
-      "tie_either": 48,
-      "median_abs_delta_c": 0.03537851037851038,
-      "median_abs_delta_u": 0.05115546218487399
+      "valid": 291,
+      "disagreement": 7,
+      "tie_left": 110,
+      "tie_right": 109,
+      "tie_either": 110,
+      "median_abs_delta_c": 0.05820105820105825,
+      "median_abs_delta_u": 0.16296296296296298
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "abalone",
-      "disagreement_rate": 0.12,
+      "disagreement_rate": 0.18333333333333335,
       "thresholds": [
         {
           "name": "p25",
           "value": 8.0,
           "valid": 100,
-          "disagreement": 24,
-          "tie_left": 13,
+          "disagreement": 22,
+          "tie_left": 16,
           "tie_right": 8,
-          "tie_either": 17
+          "tie_either": 16
         },
         {
           "name": "p50",
           "value": 9.0,
           "valid": 100,
-          "disagreement": 12,
-          "tie_left": 9,
-          "tie_right": 9,
-          "tie_either": 10
+          "disagreement": 19,
+          "tie_left": 14,
+          "tie_right": 11,
+          "tie_either": 14
         },
         {
           "name": "p75",
           "value": 11.0,
           "valid": 100,
-          "disagreement": 0,
-          "tie_left": 7,
-          "tie_right": 7,
-          "tie_either": 7
+          "disagreement": 14,
+          "tie_left": 23,
+          "tie_right": 20,
+          "tie_either": 23
         }
       ],
       "valid": 300,
-      "disagreement": 36,
-      "tie_left": 29,
-      "tie_right": 24,
-      "tie_either": 34,
-      "median_abs_delta_c": 0.1077969103519899,
-      "median_abs_delta_u": 0.19285714285714284
+      "disagreement": 55,
+      "tie_left": 53,
+      "tie_right": 39,
+      "tie_either": 53,
+      "median_abs_delta_c": 0.065036328194223,
+      "median_abs_delta_u": 0.1129148629148628
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "anacalt",
-      "disagreement_rate": 0.0,
+      "disagreement_rate": 0.32653061224489793,
       "thresholds": [
         {
           "name": "p25",
           "value": 2.08,
           "valid": 100,
           "disagreement": 0,
-          "tie_left": 7,
-          "tie_right": 7,
-          "tie_either": 7
+          "tie_left": 4,
+          "tie_right": 4,
+          "tie_either": 4
         },
         {
           "name": "p50",
           "value": 2.3,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 12,
-          "tie_right": 12,
-          "tie_either": 12
+          "valid": 98,
+          "disagreement": 48,
+          "tie_left": 16,
+          "tie_right": 17,
+          "tie_either": 18
         },
         {
           "name": "p75",
           "value": 2.3,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 12,
-          "tie_right": 12,
-          "tie_either": 12
+          "valid": 98,
+          "disagreement": 48,
+          "tie_left": 16,
+          "tie_right": 17,
+          "tie_either": 18
         }
       ],
-      "valid": 300,
-      "disagreement": 0,
-      "tie_left": 31,
-      "tie_right": 31,
-      "tie_either": 31,
-      "median_abs_delta_c": null,
-      "median_abs_delta_u": null
+      "valid": 296,
+      "disagreement": 96,
+      "tie_left": 36,
+      "tie_right": 38,
+      "tie_either": 40,
+      "median_abs_delta_c": 0.01979638009049773,
+      "median_abs_delta_u": 0.02144607843137255
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "bank8fh",
-      "disagreement_rate": 0.27,
+      "disagreement_rate": 0.12666666666666668,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.050481,
           "valid": 100,
-          "disagreement": 43,
-          "tie_left": 19,
-          "tie_right": 11,
-          "tie_either": 26
+          "disagreement": 9,
+          "tie_left": 14,
+          "tie_right": 13,
+          "tie_either": 14
         },
         {
           "name": "p50",
           "value": 0.132415,
           "valid": 100,
-          "disagreement": 31,
-          "tie_left": 37,
-          "tie_right": 14,
-          "tie_either": 38
+          "disagreement": 26,
+          "tie_left": 19,
+          "tie_right": 15,
+          "tie_either": 20
         },
         {
           "name": "p75",
           "value": 0.24982749999999998,
           "valid": 100,
-          "disagreement": 7,
-          "tie_left": 14,
-          "tie_right": 11,
-          "tie_either": 14
+          "disagreement": 3,
+          "tie_left": 30,
+          "tie_right": 30,
+          "tie_either": 30
         }
       ],
       "valid": 300,
-      "disagreement": 81,
-      "tie_left": 70,
-      "tie_right": 36,
-      "tie_either": 78,
-      "median_abs_delta_c": 0.05555555555555547,
-      "median_abs_delta_u": 0.11764705882352944
+      "disagreement": 38,
+      "tie_left": 63,
+      "tie_right": 58,
+      "tie_either": 64,
+      "median_abs_delta_c": 0.03770455550641311,
+      "median_abs_delta_u": 0.0851648351648352
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "bank8fm",
-      "disagreement_rate": 0.13,
+      "disagreement_rate": 0.08268576661433805,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.032322,
-          "valid": 100,
-          "disagreement": 30,
-          "tie_left": 11,
-          "tie_right": 10,
-          "tie_either": 15
+          "valid": 91,
+          "disagreement": 5,
+          "tie_left": 7,
+          "tie_right": 7,
+          "tie_either": 7
         },
         {
           "name": "p50",
           "value": 0.11713,
-          "valid": 100,
-          "disagreement": 7,
-          "tie_left": 6,
-          "tie_right": 6,
-          "tie_either": 7
+          "valid": 98,
+          "disagreement": 3,
+          "tie_left": 14,
+          "tie_right": 14,
+          "tie_either": 14
         },
         {
           "name": "p75",
           "value": 0.25080375,
-          "valid": 100,
-          "disagreement": 2,
-          "tie_left": 5,
-          "tie_right": 5,
-          "tie_either": 5
+          "valid": 80,
+          "disagreement": 13,
+          "tie_left": 9,
+          "tie_right": 10,
+          "tie_either": 10
         }
       ],
-      "valid": 300,
-      "disagreement": 39,
-      "tie_left": 22,
-      "tie_right": 21,
-      "tie_either": 27,
-      "median_abs_delta_c": 0.07365079365079365,
-      "median_abs_delta_u": 0.12333794923805066
+      "valid": 269,
+      "disagreement": 21,
+      "tie_left": 30,
+      "tie_right": 31,
+      "tie_either": 31,
+      "median_abs_delta_c": 0.05146520146520148,
+      "median_abs_delta_u": 0.0935672514619883
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "bank8nh",
-      "disagreement_rate": 0.43333333333333335,
+      "disagreement_rate": 0.36333333333333334,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.01197025,
           "valid": 100,
-          "disagreement": 51,
-          "tie_left": 27,
-          "tie_right": 15,
-          "tie_either": 29
+          "disagreement": 46,
+          "tie_left": 20,
+          "tie_right": 13,
+          "tie_either": 25
         },
         {
           "name": "p50",
           "value": 0.0383055,
           "valid": 100,
-          "disagreement": 34,
-          "tie_left": 14,
-          "tie_right": 7,
-          "tie_either": 15
+          "disagreement": 38,
+          "tie_left": 20,
+          "tie_right": 15,
+          "tie_either": 25
         },
         {
           "name": "p75",
           "value": 0.0984865,
           "valid": 100,
-          "disagreement": 45,
-          "tie_left": 31,
-          "tie_right": 9,
+          "disagreement": 25,
+          "tie_left": 30,
+          "tie_right": 19,
           "tie_either": 32
         }
       ],
       "valid": 300,
-      "disagreement": 130,
-      "tie_left": 72,
-      "tie_right": 31,
-      "tie_either": 76,
-      "median_abs_delta_c": 0.058558347196746796,
-      "median_abs_delta_u": 0.09758653436814352
+      "disagreement": 109,
+      "tie_left": 70,
+      "tie_right": 47,
+      "tie_either": 82,
+      "median_abs_delta_c": 0.0398322851153039,
+      "median_abs_delta_u": 0.09025117071094102
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "bank8nm",
-      "disagreement_rate": 0.12666666666666668,
+      "disagreement_rate": 0.07791666666666668,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.00499275,
           "valid": 100,
-          "disagreement": 16,
+          "disagreement": 11,
+          "tie_left": 15,
+          "tie_right": 13,
+          "tie_either": 15
+        },
+        {
+          "name": "p50",
+          "value": 0.01582,
+          "valid": 100,
+          "disagreement": 3,
+          "tie_left": 16,
+          "tie_right": 16,
+          "tie_either": 16
+        },
+        {
+          "name": "p75",
+          "value": 0.05567825,
+          "valid": 96,
+          "disagreement": 9,
+          "tie_left": 9,
+          "tie_right": 9,
+          "tie_either": 9
+        }
+      ],
+      "valid": 296,
+      "disagreement": 23,
+      "tie_left": 40,
+      "tie_right": 38,
+      "tie_either": 40,
+      "median_abs_delta_c": 0.0277777777777779,
+      "median_abs_delta_u": 0.09999999999999987
+    },
+    {
+      "task": "thresholded_regression",
+      "mode": "explore",
+      "dataset": "comp",
+      "disagreement_rate": 0.0882153624226197,
+      "thresholds": [
+        {
+          "name": "p25",
+          "value": 81.0,
+          "valid": 98,
+          "disagreement": 20,
           "tie_left": 14,
           "tie_right": 7,
           "tie_either": 14
         },
         {
           "name": "p50",
-          "value": 0.01582,
-          "valid": 100,
-          "disagreement": 17,
-          "tie_left": 26,
-          "tie_right": 22,
-          "tie_either": 28
-        },
-        {
-          "name": "p75",
-          "value": 0.05567825,
-          "valid": 100,
-          "disagreement": 5,
-          "tie_left": 6,
-          "tie_right": 7,
-          "tie_either": 8
-        }
-      ],
-      "valid": 300,
-      "disagreement": 38,
-      "tie_left": 46,
-      "tie_right": 36,
-      "tie_either": 50,
-      "median_abs_delta_c": 0.05056025384111468,
-      "median_abs_delta_u": 0.0801587301587301
-    },
-    {
-      "task": "thresholded_regression",
-      "mode": "explore",
-      "dataset": "comp",
-      "disagreement_rate": 0.07333333333333333,
-      "thresholds": [
-        {
-          "name": "p25",
-          "value": 81.0,
-          "valid": 100,
-          "disagreement": 19,
-          "tie_left": 7,
-          "tie_right": 3,
-          "tie_either": 7
-        },
-        {
-          "name": "p50",
           "value": 89.0,
-          "valid": 100,
+          "valid": 95,
           "disagreement": 3,
-          "tie_left": 2,
-          "tie_right": 2,
-          "tie_either": 2
+          "tie_left": 15,
+          "tie_right": 15,
+          "tie_either": 15
         },
         {
           "name": "p75",
           "value": 94.0,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 3,
-          "tie_right": 3,
-          "tie_either": 3
+          "valid": 69,
+          "disagreement": 2,
+          "tie_left": 19,
+          "tie_right": 19,
+          "tie_either": 19
         }
       ],
-      "valid": 300,
-      "disagreement": 22,
-      "tie_left": 12,
-      "tie_right": 8,
-      "tie_either": 12,
-      "median_abs_delta_c": 0.05387170832573132,
-      "median_abs_delta_u": 0.12181855500821015
+      "valid": 262,
+      "disagreement": 25,
+      "tie_left": 48,
+      "tie_right": 41,
+      "tie_either": 48,
+      "median_abs_delta_c": 0.06007391301508941,
+      "median_abs_delta_u": 0.13833333333333334
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "concrete",
-      "disagreement_rate": 0.05333333333333334,
+      "disagreement_rate": 0.04041666666666666,
       "thresholds": [
         {
           "name": "p25",
           "value": 23.7925,
           "valid": 100,
-          "disagreement": 10,
-          "tie_left": 6,
-          "tie_right": 6,
-          "tie_either": 6
+          "disagreement": 4,
+          "tie_left": 8,
+          "tie_right": 8,
+          "tie_either": 8
         },
         {
           "name": "p50",
           "value": 34.525000000000006,
           "valid": 100,
-          "disagreement": 4,
-          "tie_left": 11,
-          "tie_right": 10,
-          "tie_either": 11
+          "disagreement": 5,
+          "tie_left": 30,
+          "tie_right": 28,
+          "tie_either": 30
         },
         {
           "name": "p75",
           "value": 46.135000000000005,
-          "valid": 100,
-          "disagreement": 2,
-          "tie_left": 4,
-          "tie_right": 3,
-          "tie_either": 4
+          "valid": 96,
+          "disagreement": 3,
+          "tie_left": 22,
+          "tie_right": 22,
+          "tie_either": 22
         }
       ],
-      "valid": 300,
-      "disagreement": 16,
-      "tie_left": 21,
-      "tie_right": 19,
-      "tie_either": 21,
-      "median_abs_delta_c": 0.06144655393021399,
-      "median_abs_delta_u": 0.13825280112044813
+      "valid": 296,
+      "disagreement": 12,
+      "tie_left": 60,
+      "tie_right": 58,
+      "tie_either": 60,
+      "median_abs_delta_c": 0.03908341114223473,
+      "median_abs_delta_u": 0.14054232804232802
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "cooling",
-      "disagreement_rate": 0.41666666666666674,
+      "disagreement_rate": 0.19992445181499907,
       "thresholds": [
         {
           "name": "p25",
           "value": 15.64,
           "valid": 100,
-          "disagreement": 63,
-          "tie_left": 51,
-          "tie_right": 47,
-          "tie_either": 63
+          "disagreement": 11,
+          "tie_left": 84,
+          "tie_right": 79,
+          "tie_either": 84
         },
         {
           "name": "p50",
           "value": 21.7,
-          "valid": 100,
-          "disagreement": 53,
-          "tie_left": 56,
-          "tie_right": 52,
-          "tie_either": 71
+          "valid": 81,
+          "disagreement": 30,
+          "tie_left": 33,
+          "tie_right": 43,
+          "tie_either": 44
         },
         {
           "name": "p75",
           "value": 32.9525,
-          "valid": 100,
-          "disagreement": 9,
-          "tie_left": 40,
-          "tie_right": 35,
-          "tie_either": 41
+          "valid": 67,
+          "disagreement": 8,
+          "tie_left": 23,
+          "tie_right": 21,
+          "tie_either": 24
         }
       ],
-      "valid": 300,
-      "disagreement": 125,
-      "tie_left": 147,
-      "tie_right": 134,
-      "tie_either": 175,
-      "median_abs_delta_c": 0.032509157509157526,
-      "median_abs_delta_u": 0.03985507246376811
+      "valid": 248,
+      "disagreement": 49,
+      "tie_left": 140,
+      "tie_right": 143,
+      "tie_either": 152,
+      "median_abs_delta_c": 0.1333333333333333,
+      "median_abs_delta_u": 0.25
     },
     {
       "task": "thresholded_regression",
@@ -3378,329 +3378,329 @@
           "name": "p25",
           "value": -0.0002,
           "valid": 100,
-          "disagreement": 52,
-          "tie_left": 13,
+          "disagreement": 51,
+          "tie_left": 6,
           "tie_right": 5,
-          "tie_either": 17
+          "tie_either": 11
         },
         {
           "name": "p50",
           "value": -0.0001,
           "valid": 100,
-          "disagreement": 9,
-          "tie_left": 12,
-          "tie_right": 12,
-          "tie_either": 12
+          "disagreement": 5,
+          "tie_left": 9,
+          "tie_right": 9,
+          "tie_either": 9
         },
         {
           "name": "p75",
           "value": 0.0002,
           "valid": 100,
-          "disagreement": 4,
-          "tie_left": 2,
-          "tie_right": 0,
-          "tie_either": 2
+          "disagreement": 9,
+          "tie_left": 8,
+          "tie_right": 6,
+          "tie_either": 8
         }
       ],
       "valid": 300,
       "disagreement": 65,
-      "tie_left": 27,
-      "tie_right": 17,
-      "tie_either": 31,
-      "median_abs_delta_c": 0.09050179211469511,
-      "median_abs_delta_u": 0.22022607022607024
+      "tie_left": 23,
+      "tie_right": 20,
+      "tie_either": 28,
+      "median_abs_delta_c": 0.09230769230769231,
+      "median_abs_delta_u": 0.24419191919191918
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "deltaE",
-      "disagreement_rate": 0.18333333333333335,
+      "disagreement_rate": 0.12870748299319726,
       "thresholds": [
         {
           "name": "p25",
           "value": -0.002,
-          "valid": 100,
-          "disagreement": 49,
-          "tie_left": 24,
-          "tie_right": 7,
-          "tie_either": 27
+          "valid": 98,
+          "disagreement": 30,
+          "tie_left": 17,
+          "tie_right": 14,
+          "tie_either": 19
         },
         {
           "name": "p50",
           "value": 0.001,
           "valid": 100,
-          "disagreement": 3,
-          "tie_left": 9,
-          "tie_right": 9,
-          "tie_either": 9
+          "disagreement": 4,
+          "tie_left": 13,
+          "tie_right": 11,
+          "tie_either": 13
         },
         {
           "name": "p75",
           "value": 0.001,
           "valid": 100,
-          "disagreement": 3,
-          "tie_left": 9,
-          "tie_right": 9,
-          "tie_either": 9
+          "disagreement": 4,
+          "tie_left": 13,
+          "tie_right": 11,
+          "tie_either": 13
         }
       ],
-      "valid": 300,
-      "disagreement": 55,
-      "tie_left": 42,
-      "tie_right": 25,
+      "valid": 298,
+      "disagreement": 38,
+      "tie_left": 43,
+      "tie_right": 36,
       "tie_either": 45,
-      "median_abs_delta_c": 0.029421433267587102,
-      "median_abs_delta_u": 0.07142857142857151
+      "median_abs_delta_c": 0.024660233927092066,
+      "median_abs_delta_u": 0.06944444444444456
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "friedm",
-      "disagreement_rate": 0.09999999999999999,
+      "disagreement_rate": 0.13333333333333333,
       "thresholds": [
         {
           "name": "p25",
           "value": 10.880512135,
           "valid": 100,
-          "disagreement": 26,
-          "tie_left": 1,
-          "tie_right": 2,
-          "tie_either": 2
+          "disagreement": 33,
+          "tie_left": 18,
+          "tie_right": 8,
+          "tie_either": 20
         },
         {
           "name": "p50",
           "value": 14.69637066,
           "valid": 100,
-          "disagreement": 4,
-          "tie_left": 2,
-          "tie_right": 2,
-          "tie_either": 2
+          "disagreement": 6,
+          "tie_left": 16,
+          "tie_right": 16,
+          "tie_either": 16
         },
         {
           "name": "p75",
           "value": 18.4534467125,
           "valid": 100,
-          "disagreement": 0,
-          "tie_left": 7,
-          "tie_right": 7,
-          "tie_either": 7
+          "disagreement": 1,
+          "tie_left": 70,
+          "tie_right": 70,
+          "tie_either": 70
         }
       ],
       "valid": 300,
-      "disagreement": 30,
-      "tie_left": 10,
-      "tie_right": 11,
-      "tie_either": 11,
-      "median_abs_delta_c": 0.06532706450469608,
-      "median_abs_delta_u": 0.11812169312169313
+      "disagreement": 40,
+      "tie_left": 104,
+      "tie_right": 94,
+      "tie_either": 106,
+      "median_abs_delta_c": 0.043367280867280866,
+      "median_abs_delta_u": 0.07063492063492063
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "heating",
-      "disagreement_rate": 0.35333333333333333,
+      "disagreement_rate": 0.21643494500933805,
       "thresholds": [
         {
           "name": "p25",
           "value": 13.0,
-          "valid": 100,
-          "disagreement": 53,
-          "tie_left": 47,
-          "tie_right": 36,
-          "tie_either": 56
+          "valid": 61,
+          "disagreement": 1,
+          "tie_left": 26,
+          "tie_right": 25,
+          "tie_either": 26
         },
         {
           "name": "p50",
           "value": 18.595,
-          "valid": 100,
-          "disagreement": 52,
-          "tie_left": 53,
-          "tie_right": 47,
-          "tie_either": 65
+          "valid": 79,
+          "disagreement": 50,
+          "tie_left": 24,
+          "tie_right": 36,
+          "tie_either": 40
         },
         {
           "name": "p75",
           "value": 31.555,
-          "valid": 100,
-          "disagreement": 1,
-          "tie_left": 40,
-          "tie_right": 38,
-          "tie_either": 40
+          "valid": 49,
+          "disagreement": 0,
+          "tie_left": 30,
+          "tie_right": 30,
+          "tie_either": 30
         }
       ],
-      "valid": 300,
-      "disagreement": 106,
-      "tie_left": 140,
-      "tie_right": 121,
-      "tie_either": 161,
-      "median_abs_delta_c": 0.03179650238473768,
-      "median_abs_delta_u": 0.034722222222222224
+      "valid": 189,
+      "disagreement": 51,
+      "tie_left": 80,
+      "tie_right": 91,
+      "tie_either": 96,
+      "median_abs_delta_c": 0.10000000000000003,
+      "median_abs_delta_u": 0.13768115942028986
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "housing",
-      "disagreement_rate": 0.25,
+      "disagreement_rate": 0.19666666666666668,
       "thresholds": [
         {
           "name": "p25",
           "value": 119600.0,
           "valid": 100,
-          "disagreement": 42,
-          "tie_left": 5,
-          "tie_right": 5,
-          "tie_either": 8
+          "disagreement": 25,
+          "tie_left": 15,
+          "tie_right": 12,
+          "tie_either": 19
         },
         {
           "name": "p50",
           "value": 179800.0,
           "valid": 100,
-          "disagreement": 21,
-          "tie_left": 19,
-          "tie_right": 16,
-          "tie_either": 19
+          "disagreement": 20,
+          "tie_left": 15,
+          "tie_right": 10,
+          "tie_either": 15
         },
         {
           "name": "p75",
           "value": 264925.0,
           "valid": 100,
-          "disagreement": 12,
-          "tie_left": 33,
-          "tie_right": 31,
-          "tie_either": 34
+          "disagreement": 14,
+          "tie_left": 50,
+          "tie_right": 40,
+          "tie_either": 51
         }
       ],
       "valid": 300,
-      "disagreement": 75,
-      "tie_left": 57,
-      "tie_right": 52,
-      "tie_either": 61,
-      "median_abs_delta_c": 0.07200091575091574,
-      "median_abs_delta_u": 0.11447811447811451
+      "disagreement": 59,
+      "tie_left": 80,
+      "tie_right": 62,
+      "tie_either": 85,
+      "median_abs_delta_c": 0.04924242424242425,
+      "median_abs_delta_u": 0.07443019943019946
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "kin8fh",
-      "disagreement_rate": 0.3233333333333333,
+      "disagreement_rate": 0.09999999999999999,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.8428129249999999,
           "valid": 100,
-          "disagreement": 28,
-          "tie_left": 25,
-          "tie_right": 22,
-          "tie_either": 25
+          "disagreement": 24,
+          "tie_left": 28,
+          "tie_right": 23,
+          "tie_either": 28
         },
         {
           "name": "p50",
           "value": 0.9005272099999999,
           "valid": 100,
-          "disagreement": 10,
-          "tie_left": 11,
-          "tie_right": 11,
-          "tie_either": 11
+          "disagreement": 6,
+          "tie_left": 39,
+          "tie_right": 37,
+          "tie_either": 39
         },
         {
           "name": "p75",
           "value": 0.9565622225,
           "valid": 100,
-          "disagreement": 59,
-          "tie_left": 10,
-          "tie_right": 12,
-          "tie_either": 18
+          "disagreement": 0,
+          "tie_left": 62,
+          "tie_right": 62,
+          "tie_either": 62
         }
       ],
       "valid": 300,
-      "disagreement": 97,
-      "tie_left": 46,
-      "tie_right": 45,
-      "tie_either": 54,
-      "median_abs_delta_c": 0.012062968393613559,
-      "median_abs_delta_u": 0.018544061302682158
+      "disagreement": 30,
+      "tie_left": 129,
+      "tie_right": 122,
+      "tie_either": 129,
+      "median_abs_delta_c": 0.06959660709660713,
+      "median_abs_delta_u": 0.09069036971513751
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "kin8fm",
-      "disagreement_rate": 0.25,
+      "disagreement_rate": 0.17760629551327226,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.853031085,
-          "valid": 100,
-          "disagreement": 50,
-          "tie_left": 2,
-          "tie_right": 5,
-          "tie_either": 5
+          "valid": 86,
+          "disagreement": 25,
+          "tie_left": 13,
+          "tie_right": 10,
+          "tie_either": 14
         },
         {
           "name": "p50",
           "value": 0.9057904349999999,
-          "valid": 100,
-          "disagreement": 18,
-          "tie_left": 7,
-          "tie_right": 5,
-          "tie_either": 7
+          "valid": 99,
+          "disagreement": 21,
+          "tie_left": 32,
+          "tie_right": 26,
+          "tie_either": 33
         },
         {
           "name": "p75",
           "value": 0.953889315,
           "valid": 100,
-          "disagreement": 7,
-          "tie_left": 5,
-          "tie_right": 2,
-          "tie_either": 5
+          "disagreement": 3,
+          "tie_left": 75,
+          "tie_right": 74,
+          "tie_either": 75
         }
       ],
-      "valid": 300,
-      "disagreement": 75,
-      "tie_left": 14,
-      "tie_right": 12,
-      "tie_either": 17,
-      "median_abs_delta_c": 0.027777777777777735,
-      "median_abs_delta_u": 0.052680516651104736
+      "valid": 285,
+      "disagreement": 49,
+      "tie_left": 120,
+      "tie_right": 110,
+      "tie_either": 122,
+      "median_abs_delta_c": 0.055555555555555566,
+      "median_abs_delta_u": 0.09999999999999987
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "kin8nh",
-      "disagreement_rate": 0.25333333333333335,
+      "disagreement_rate": 0.24,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.518385935,
           "valid": 100,
-          "disagreement": 32,
-          "tie_left": 5,
-          "tie_right": 7,
-          "tie_either": 9
+          "disagreement": 29,
+          "tie_left": 15,
+          "tie_right": 11,
+          "tie_either": 19
         },
         {
           "name": "p50",
           "value": 0.706151875,
           "valid": 100,
           "disagreement": 37,
-          "tie_left": 31,
-          "tie_right": 18,
-          "tie_either": 34
+          "tie_left": 41,
+          "tie_right": 28,
+          "tie_either": 44
         },
         {
           "name": "p75",
           "value": 0.90322095,
           "valid": 100,
-          "disagreement": 7,
-          "tie_left": 6,
-          "tie_right": 5,
-          "tie_either": 6
+          "disagreement": 6,
+          "tie_left": 29,
+          "tie_right": 27,
+          "tie_either": 29
         }
       ],
       "valid": 300,
-      "disagreement": 76,
-      "tie_left": 42,
-      "tie_right": 30,
-      "tie_either": 49,
+      "disagreement": 72,
+      "tie_left": 85,
+      "tie_right": 66,
+      "tie_either": 92,
       "median_abs_delta_c": 0.03749999999999998,
       "median_abs_delta_u": 0.1098039215686275
     },
@@ -3708,190 +3708,190 @@
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "kin8nm",
-      "disagreement_rate": 0.1366666666666667,
+      "disagreement_rate": 0.14676767676767677,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.5236708325,
           "valid": 100,
-          "disagreement": 28,
-          "tie_left": 9,
-          "tie_right": 9,
-          "tie_either": 10
+          "disagreement": 27,
+          "tie_left": 15,
+          "tie_right": 3,
+          "tie_either": 15
         },
         {
           "name": "p50",
           "value": 0.70870763,
           "valid": 100,
-          "disagreement": 13,
-          "tie_left": 11,
-          "tie_right": 10,
-          "tie_either": 12
+          "disagreement": 14,
+          "tie_left": 17,
+          "tie_right": 15,
+          "tie_either": 18
         },
         {
           "name": "p75",
           "value": 0.9013025375,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 0,
-          "tie_right": 0,
-          "tie_either": 0
+          "valid": 99,
+          "disagreement": 3,
+          "tie_left": 27,
+          "tie_right": 27,
+          "tie_either": 28
         }
       ],
-      "valid": 300,
-      "disagreement": 41,
-      "tie_left": 20,
-      "tie_right": 19,
-      "tie_either": 22,
-      "median_abs_delta_c": 0.07951800614844094,
-      "median_abs_delta_u": 0.1428571428571429
+      "valid": 299,
+      "disagreement": 44,
+      "tie_left": 59,
+      "tie_right": 45,
+      "tie_either": 61,
+      "median_abs_delta_c": 0.061994509645801776,
+      "median_abs_delta_u": 0.10952380952380952
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "laser",
-      "disagreement_rate": 0.3466666666666667,
+      "disagreement_rate": 0.2733333333333333,
       "thresholds": [
         {
           "name": "p25",
           "value": 22.0,
           "valid": 100,
-          "disagreement": 52,
-          "tie_left": 9,
-          "tie_right": 6,
-          "tie_either": 12
+          "disagreement": 42,
+          "tie_left": 32,
+          "tie_right": 54,
+          "tie_either": 55
         },
         {
           "name": "p50",
           "value": 45.0,
           "valid": 100,
-          "disagreement": 40,
-          "tie_left": 7,
-          "tie_right": 5,
-          "tie_either": 9
+          "disagreement": 28,
+          "tie_left": 18,
+          "tie_right": 24,
+          "tie_either": 28
         },
         {
           "name": "p75",
           "value": 80.0,
           "valid": 100,
           "disagreement": 12,
-          "tie_left": 4,
-          "tie_right": 2,
-          "tie_either": 5
+          "tie_left": 20,
+          "tie_right": 17,
+          "tie_either": 20
         }
       ],
       "valid": 300,
-      "disagreement": 104,
-      "tie_left": 20,
-      "tie_right": 13,
-      "tie_either": 26,
-      "median_abs_delta_c": 0.013647755753018916,
-      "median_abs_delta_u": 0.01489835700362016
+      "disagreement": 82,
+      "tie_left": 70,
+      "tie_right": 95,
+      "tie_either": 103,
+      "median_abs_delta_c": 0.018518518518518517,
+      "median_abs_delta_u": 0.020361990950226234
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "mg",
-      "disagreement_rate": 0.3466666666666667,
+      "disagreement_rate": 0.21000000000000005,
       "thresholds": [
         {
           "name": "p25",
           "value": 0.74633801,
           "valid": 100,
-          "disagreement": 55,
-          "tie_left": 5,
-          "tie_right": 6,
-          "tie_either": 6
+          "disagreement": 56,
+          "tie_left": 54,
+          "tie_right": 5,
+          "tie_either": 55
         },
         {
           "name": "p50",
           "value": 0.97259709,
           "valid": 100,
-          "disagreement": 8,
-          "tie_left": 6,
-          "tie_right": 6,
-          "tie_either": 6
+          "disagreement": 6,
+          "tie_left": 13,
+          "tie_right": 13,
+          "tie_either": 13
         },
         {
           "name": "p75",
           "value": 1.1211038,
           "valid": 100,
-          "disagreement": 41,
-          "tie_left": 24,
-          "tie_right": 15,
-          "tie_either": 28
+          "disagreement": 1,
+          "tie_left": 69,
+          "tie_right": 69,
+          "tie_either": 69
         }
       ],
       "valid": 300,
-      "disagreement": 104,
-      "tie_left": 35,
-      "tie_right": 27,
-      "tie_either": 40,
-      "median_abs_delta_c": 0.0760931385931386,
-      "median_abs_delta_u": 0.09076745014245015
+      "disagreement": 63,
+      "tie_left": 136,
+      "tie_right": 87,
+      "tie_either": 137,
+      "median_abs_delta_c": 0.14166666666666666,
+      "median_abs_delta_u": 0.1743589743589744
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "mortgage",
-      "disagreement_rate": 0.25666666666666665,
+      "disagreement_rate": 0.0,
       "thresholds": [
         {
           "name": "p25",
           "value": 5.44,
-          "valid": 100,
-          "disagreement": 63,
+          "valid": 65,
+          "disagreement": 0,
           "tie_left": 3,
-          "tie_right": 3,
-          "tie_either": 4
-        },
-        {
-          "name": "p50",
-          "value": 6.640000000000001,
-          "valid": 100,
-          "disagreement": 12,
-          "tie_left": 2,
           "tie_right": 3,
           "tie_either": 3
         },
         {
+          "name": "p50",
+          "value": 6.640000000000001,
+          "valid": 94,
+          "disagreement": 0,
+          "tie_left": 2,
+          "tie_right": 2,
+          "tie_either": 2
+        },
+        {
           "name": "p75",
           "value": 8.9575,
-          "valid": 100,
-          "disagreement": 2,
-          "tie_left": 0,
-          "tie_right": 0,
-          "tie_either": 0
+          "valid": 65,
+          "disagreement": 0,
+          "tie_left": 6,
+          "tie_right": 6,
+          "tie_either": 6
         }
       ],
-      "valid": 300,
-      "disagreement": 77,
-      "tie_left": 5,
-      "tie_right": 6,
-      "tie_either": 7,
-      "median_abs_delta_c": 0.05672568172568172,
-      "median_abs_delta_u": 0.06984126984126984
+      "valid": 224,
+      "disagreement": 0,
+      "tie_left": 11,
+      "tie_right": 11,
+      "tie_either": 11,
+      "median_abs_delta_c": null,
+      "median_abs_delta_u": null
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "plastic",
-      "disagreement_rate": 0.07666666666666667,
+      "disagreement_rate": 0.08666666666666667,
       "thresholds": [
         {
           "name": "p25",
           "value": 12.0,
           "valid": 100,
           "disagreement": 23,
-          "tie_left": 5,
-          "tie_right": 5,
-          "tie_either": 5
+          "tie_left": 4,
+          "tie_right": 4,
+          "tie_either": 4
         },
         {
           "name": "p50",
           "value": 14.0,
           "valid": 100,
-          "disagreement": 0,
+          "disagreement": 1,
           "tie_left": 5,
           "tie_right": 5,
           "tie_either": 5
@@ -3900,103 +3900,103 @@
           "name": "p75",
           "value": 18.0,
           "valid": 100,
-          "disagreement": 0,
-          "tie_left": 1,
-          "tie_right": 1,
-          "tie_either": 1
+          "disagreement": 2,
+          "tie_left": 36,
+          "tie_right": 36,
+          "tie_either": 36
         }
       ],
       "valid": 300,
-      "disagreement": 23,
-      "tie_left": 11,
-      "tie_right": 11,
-      "tie_either": 11,
-      "median_abs_delta_c": 0.018690929609253892,
-      "median_abs_delta_u": 0.04126984126984112
+      "disagreement": 26,
+      "tie_left": 45,
+      "tie_right": 45,
+      "tie_either": 45,
+      "median_abs_delta_c": 0.010101010101010277,
+      "median_abs_delta_u": 0.06666666666666671
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "puma8fh",
-      "disagreement_rate": 0.22,
+      "disagreement_rate": 0.20115646258503403,
       "thresholds": [
         {
           "name": "p25",
           "value": -2.06953615,
-          "valid": 100,
-          "disagreement": 29,
-          "tie_left": 13,
-          "tie_right": 6,
-          "tie_either": 14
+          "valid": 98,
+          "disagreement": 17,
+          "tie_left": 10,
+          "tie_right": 10,
+          "tie_either": 13
         },
         {
           "name": "p50",
           "value": 2.63828615,
           "valid": 100,
-          "disagreement": 32,
-          "tie_left": 10,
-          "tie_right": 3,
-          "tie_either": 11
+          "disagreement": 43,
+          "tie_left": 36,
+          "tie_right": 10,
+          "tie_either": 37
         },
         {
           "name": "p75",
           "value": 6.958931124999999,
           "valid": 100,
-          "disagreement": 5,
-          "tie_left": 6,
-          "tie_right": 6,
-          "tie_either": 6
+          "disagreement": 0,
+          "tie_left": 10,
+          "tie_right": 10,
+          "tie_either": 10
         }
       ],
-      "valid": 300,
-      "disagreement": 66,
-      "tie_left": 29,
-      "tie_right": 15,
-      "tie_either": 31,
-      "median_abs_delta_c": 0.06384920634920627,
-      "median_abs_delta_u": 0.11111111111111105
+      "valid": 298,
+      "disagreement": 60,
+      "tie_left": 56,
+      "tie_right": 30,
+      "tie_either": 60,
+      "median_abs_delta_c": 0.05479876403789441,
+      "median_abs_delta_u": 0.11974789915966372
     },
     {
       "task": "thresholded_regression",
       "mode": "explore",
       "dataset": "puma8fm",
-      "disagreement_rate": 0.07666666666666667,
+      "disagreement_rate": 0.06432234432234432,
       "thresholds": [
         {
           "name": "p25",
           "value": -1.482619475,
           "valid": 100,
-          "disagreement": 19,
-          "tie_left": 4,
-          "tie_right": 4,
-          "tie_either": 4
+          "disagreement": 14,
+          "tie_left": 19,
+          "tie_right": 6,
+          "tie_either": 19
         },
         {
           "name": "p50",
           "value": 2.59345015,
           "valid": 100,
-          "disagreement": 4,
-          "tie_left": 14,
-          "tie_right": 14,
-          "tie_either": 14
+          "disagreement": 2,
+          "tie_left": 49,
+          "tie_right": 49,
+          "tie_either": 49
         },
         {
           "name": "p75",
           "value": 6.538900625,
-          "valid": 100,
-          "disagreement": 0,
-          "tie_left": 0,
-          "tie_right": 0,
-          "tie_either": 0
+          "valid": 91,
+          "disagreement": 3,
+          "tie_left": 12,
+          "tie_right": 12,
+          "tie_either": 12
         }
       ],
-      "valid": 300,
-      "disagreement": 23,
-      "tie_left": 18,
-      "tie_right": 18,
-      "tie_either": 18,
-      "median_abs_delta_c": 0.12049062049062048,
-      "median_abs_delta_u": 0.20925925925925926
+      "valid": 291,
+      "disagreement": 19,
+      "tie_left": 80,
+      "tie_right": 67,
+      "tie_either": 80,
+      "median_abs_delta_c": 0.1029810298102981,
+      "median_abs_delta_u": 0.15833333333333335
     }
   ]
 }

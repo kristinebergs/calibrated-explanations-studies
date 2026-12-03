@@ -37,6 +37,7 @@ from common_ensure import (
     array_fingerprint,
     calibration_pool_target,
     _safe_test_size,
+    conjunction_kwargs,
 )
 from datasets_ensure import list_regression_datasets, load_regression_dataset
 from models_ensure import make_estimator, model_details
@@ -135,6 +136,7 @@ def _run_one_setting(
                 conj_expl.add_conjunctions,
                 n_top_features=config.n_top_features,
                 max_rule_size=config.max_rule_size,
+                **conjunction_kwargs(conj_expl),
             )
             conj_add_times.append(conj_add_time)
             conj_counts.append(ablation_counts(conj_expl))
