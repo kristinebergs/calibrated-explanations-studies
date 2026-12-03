@@ -1,7 +1,7 @@
 \begin{table}[ht]
 \centering
 \small
-\caption{Task-specific policy sensitivity of explanation selection: equal-weight ($w=0.5$) versus confidence-only ($w=1$) selection on the same candidate sets. Disagreement means that the two sets of optimal candidates are disjoint (score tolerance $10^{-12}+10^{-9}|S_{\max}|$). Rates are computed per case, averaged over thresholds within a dataset and then equally over datasets; the 95\% interval is a dataset-level percentile bootstrap (2{,}000 draws). Range gives the minimum and maximum dataset rate. $|\Delta C|$ and $|\Delta U|$ are equal-dataset means of dataset medians over disagreeing cases, in ranking coordinates. Random forest, seed 42, calibration size 100.}
+\caption{Task-specific policy sensitivity of explanation selection: equal-weight ($w=0.5$) versus confidence-only ($w=1$) selection on the same candidate sets. Disagreement means that the two sets of optimal candidates are disjoint (score tolerance $\max(10^{-12}, 10^{-9}|S_{\max}|)$). Rates are computed per case, averaged over thresholds within a dataset and then equally over datasets; the 95\% interval is a dataset-level percentile bootstrap (2{,}000 draws). Range gives the minimum and maximum dataset rate. $|\Delta C|$ and $|\Delta U|$ are equal-dataset means of dataset medians over disagreeing cases, in ranking coordinates. Random forest, seed 42, calibration size 100.}
 \label{tab:policy-disagreement}
 \begin{tabular}{llrrrrrrrr}
 \hline

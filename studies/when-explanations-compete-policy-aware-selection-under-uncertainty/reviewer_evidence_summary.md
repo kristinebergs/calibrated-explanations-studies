@@ -5,9 +5,9 @@ proposes manuscript text. Every figure below comes from a file in `evidence/`
 or `usefulness/`; `README.md` gives the cross-reference table and reproduction
 instructions.
 
-The final revised manuscript was not available when this was written. Its
-correspondence to these numbers must be checked once the text is final (see
-[Remaining manuscript and rebuttal work](#remaining-manuscript-and-rebuttal-work)).
+The final revised manuscript was not available when this was written, so
+its numbers could not be checked against these files here. The artifact is
+released as `when-explanations-compete-v1.0` (see `README.md`).
 
 ## Evidence base
 
@@ -121,13 +121,14 @@ Table 6 must be replaced by `evidence/all/table6.tex`.
 
 ## Reviewer-by-reviewer evidence
 
-### Table 7: aggregation, ties and the 28.7% figure
+### Table 7 / R2.6: aggregation, ties and the 28.7% figure
 
 **Evidence.** `evidence/all/table7.csv|tex`, `table7_datasets.csv`,
 `table7_details.json`, `supplementary_policy_pairs.csv`.
 
 **Method.** Disagreement means the optimal sets of w = 0.5 and w = 1 are
-disjoint (tie tolerance 1e-12 + 1e-9·|S_max|). Rates are computed per case,
+disjoint; a candidate is optimal if its score is within
+max(1e-12, 1e-9·|S_max|) of the maximum (`math.isclose`). Rates are computed per case,
 averaged over thresholds within a dataset, then equally over datasets. The
 95% interval is a dataset bootstrap (2,000 draws). The "all task settings" row
 resamples datasets as clusters, because plain and thresholded regression share
@@ -152,6 +153,12 @@ datasets.
 * The published 28.7% (first maximiser, mean over dataset-setting-mode
   blocks, CE 0.11.3) is replaced, not reproduced. The published 85.5%
   (−0.5 vs 0.5) is close to the revised 85.0%.
+* **Deterministic top-1 (R2.6, supplement).** Choosing one candidate per
+  policy (smallest stored index among exact maxima) on the same cases, with
+  the same aggregation, gives 29.6% [25.4, 33.5] single and 34.7%
+  [30.2, 39.0] conjunctive, 0.0–3.6 points above the tie-aware rate (largest
+  for thresholded conjunctive, 19.7 vs 16.1%). The tie-aware rate remains the
+  primary measure (`evidence/supplement/r26_top1_disagreement*.csv`).
 
 ### R1.1 / R2: Stępka et al. comparison
 
@@ -235,6 +242,15 @@ exactly.
   did not improve reliability. The exploratory increase in error (+0.65
   points) was **not confirmed** on fresh data: +0.22 [−0.06, +0.56].
 * **Signed error** of selected candidates is −0.016 to +0.022.
+* **Reliability bins with uniform random selection (R2.3, supplement).** On
+  the identical cases and purpose-eligible sets of the E2 bins, each eligible
+  candidate is weighted 1/n (the exact expectation of random selection). The
+  bin-weighted gap abs(mean C − mean q_ce) is 0.008–0.033 for random
+  selection and 0.014–0.045 for the score-based selectors at calibration 100,
+  and random selection has the smallest gap in all 8 calibration × mode ×
+  purpose groups (`evidence/supplement/r23_*.csv`). Selecting the most
+  extreme candidate therefore adds some optimism to the selected C. This is
+  descriptive and implies no calibration or coverage guarantee.
 * No post-selection coverage claim is made. Venn–Abers widths are not
   treated as coverage intervals.
 
@@ -344,13 +360,14 @@ the per-dataset median case range).
 
 ## Evidence status by comment
 
-| Comment | Empirical evidence | Still required (manuscript or rebuttal) |
+| Comment | Empirical evidence | Implication for the manuscript |
 | --- | --- | --- |
 | Table 7 / ties | Complete (revised values above) | Replace 28.7% in the abstract and in §5.3; revise the Table 7 caption |
 | R1.1 / R2 Stępka | Selection rule compared on identical candidates; equivalence shown | Argue why the generator ensemble and Stępka's quality criteria are out of scope |
 | R1.1–3, R2.1–2, REV-22 purpose | E1 (exploratory) and C1 (confirmed) | State the relevance-versus-availability trade-off |
 | R1.3 / R2 usefulness | **Negative** result | Remove or qualify any decision-benefit claim |
-| R1.4 / R2.3 reliability | No reliability gain from width or ensured eligibility; C2 not confirmed | Qualify the "ensured" language; no post-selection coverage claim |
+| R2.6 top-1 disagreement | Supplementary top-1 rates, 0.0–3.6 points above tie-aware | Report as supplement; keep the tie-aware rate primary |
+| R1.4 / R2.3 reliability | No reliability gain from width or ensured eligibility; C2 not confirmed; random selection has the smallest binned gap | Qualify the "ensured" language; no post-selection calibration or coverage claim |
 | R1.5 robustness | Complete | Short summary in the manuscript; point to `evidence/all/` |
 | R1.7 / R2.4 sensitivity | Complete | Summary sentence plus supplementary table |
 | R1.8 eligibility | Type eligibility on 41 datasets; one domain restriction on two datasets | Keep feasibility distinct from causal recourse |
@@ -361,7 +378,7 @@ the per-dataset median case range).
 
 ## Manuscript-ready text
 
-**Section 5 protocol.** "All experiments use Python 3.11.9 and Calibrated
+**§5.1 protocol.** "All experiments use Python 3.11.9 and Calibrated
 Explanations 1.1.1. Conjunctive alternatives are built from the five
 single-feature alternatives with the largest change in prediction. Each dataset is split into up to 100 test cases, a
 calibration pool of 500 observations and a proper training set. Calibration
@@ -440,13 +457,3 @@ were rerun with version 1.1.1, which corrects this. Candidate counts changed
 accordingly; the conclusions did not." Also state that 4.8% of
 thresholded-regression cases have no alternative and are excluded from
 disagreement rates.
-
-## Remaining manuscript and rebuttal work
-
-* Insert the final numbers into the revised manuscript and check them
-  against `evidence/` once the text is final; this could not be done here.
-* Add the artifact citation (release or commit identifier) once it exists.
-* Deposit the raw-records archive (`evidence/raw_results_archive.json`) at
-  the chosen location and cite it.
-* Replace Table 6 and every figure in the text with the CE 1.1.1 values in
-  `evidence/` (the arXiv v2 values came from CE 0.11.3).

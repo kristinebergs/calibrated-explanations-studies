@@ -377,7 +377,7 @@ def export_table7(blocks: list[dict], out_dir: Path, *, seed: int = 42, calibrat
              r"\caption{Task-specific policy sensitivity of explanation selection: equal-weight "
              r"($w=0.5$) versus confidence-only ($w=1$) selection on the same candidate sets. "
              r"Disagreement means that the two sets of optimal candidates are disjoint (score "
-             r"tolerance $10^{-12}+10^{-9}|S_{\max}|$). Rates are computed per case, averaged over "
+             r"tolerance $\max(10^{-12}, 10^{-9}|S_{\max}|)$). Rates are computed per case, averaged over "
              r"thresholds within a dataset and then equally over datasets; the 95\% interval is a "
              r"dataset-level percentile bootstrap (2{,}000 draws). Range gives the minimum and maximum "
              r"dataset rate. $|\Delta C|$ and $|\Delta U|$ are equal-dataset means of dataset medians "

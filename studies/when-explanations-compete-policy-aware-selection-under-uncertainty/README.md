@@ -10,8 +10,10 @@ This artifact supports the **revised manuscript** prepared in response to
 review. That revision was not available when the artifact was assembled; see
 [Manuscript correspondence](#manuscript-correspondence).
 
-Cite this artifact through the release or commit identifier added at
-publication. No release, DOI or commit hash has been assigned yet.
+Cite this artifact through its GitHub release
+[`when-explanations-compete-v1.0`](https://github.com/kristinebergs/calibrated-explanations-studies/releases/tag/when-explanations-compete-v1.0), which also distributes the
+raw-records archive and the supplementary-material archive. No DOI has been
+assigned.
 
 ## Research question and contribution
 
@@ -45,7 +47,11 @@ All numbers below are copied from the files named in the
    for plain regression, and ranges from 0 to 83% across datasets. This
    replaces the 28.7% of arXiv v2, which used first-maximiser ties,
    block-level averaging and CE 0.11.3. Disagreement measures *sensitivity
-   to the policy*, not explanation quality.
+   to the policy*, not explanation quality. Deterministic top-1 selection
+   (one candidate per policy, smallest index among exact maxima) gives
+   29.6 / 34.7% on the same cases, 0.0–3.6 points above the tie-aware rate
+   (`evidence/supplement/r26_*`); the tie-aware rate remains the primary
+   measure.
 2. **Robustness.** Task-level disagreement varies by at most 9.7 percentage
    points across three seeds, but individual datasets vary much more (mean
    seed range 10.7–21.3 points). Larger calibration sets lower disagreement
@@ -122,16 +128,19 @@ All paths are relative to this folder.
 | Table 7, policy disagreement | `evidence/all/table7.tex`, `table7.csv`, `table7_datasets.csv`, `table7_details.json` | Method notes | same |
 | §5.3 text, other policy pairs (−0.5/0.5, 0.5/0, 0/1) | `evidence/all/supplementary_policy_pairs.csv` | Method notes | same |
 | Policy-weight grid (R1.7) | `evidence/all/policy_grid.csv`, `policy_grid_blocks.csv` | Method notes | same |
-| Plain-regression normalisation (§6) | `evidence/all/normalization_sensitivity*.csv` | Method notes | same |
+| Plain-regression normalisation (§3.4, Appendix A.1) | `evidence/all/normalization_sensitivity*.csv` | Method notes | same |
 | Eligibility and empty sets (R1.8) | `evidence/all/eligibility*.csv`, `immutable_restriction.csv` | `feature_semantics.py` | same |
 | Stępka comparison (R1.1) | `evidence/all/ideal_point_*.csv`, `ideal_point_method.md` | `ideal_point_method.md` | same |
 | Coordinate ranges (Reviewer 2) | `evidence/all/coordinate_ranges.csv` | Method notes | same |
 | Robustness (R1.5) | `evidence/all/robustness_{summary,datasets,blocks,calibration_effect,multiplicity}.csv`, `model_family_comparison.csv` | Method notes | same |
+| Deterministic top-1 disagreement (R2.6) | `evidence/supplement/r26_top1_disagreement*.csv` | `supplementary_analyses.py` docstring | `python supplementary_analyses.py` |
 | CE version comparison (1.1.1 vs 0.11.3) | `evidence/ce-0.11.3/*_by_version.csv` | [CE versions](#ce-versions) | `compare_ce_versions.py` (needs both exports) |
 | CE 0.11.3 categorical defect | `evidence/ce-0.11.3/ce_categorical_defect.csv` | `ce_categorical_defect.py` docstring | `python ce_categorical_defect.py` (needs the 0.11.3 archive) |
 | Decision-regret experiment (R1.3) | `evidence/usefulness/*.csv`, `usefulness/RESULTS.md` | `usefulness/PROTOCOL.md` | `python usefulness/usefulness_experiment.py --analyze` |
 | Purpose suitability (REV-22, R1.1–3) | `evidence/usefulness_followup/table_purpose_suitability.tex`, `e1_*.csv` | `usefulness/PROTOCOL_FOLLOWUP.md` | `python usefulness/purpose_analysis.py && python usefulness/make_tables.py` |
 | Post-selection reliability (R1.4) | `evidence/usefulness_followup/table_reliability.tex`, `e2_*.csv` | same | same |
+| Reliability bins with uniform random selection (R2.3) | `evidence/supplement/r23_*.csv` | `supplementary_analyses.py` docstring | `python supplementary_analyses.py` |
+| Supplementary material (per-dataset disagreement, multiplicity, robustness, R2.3/R2.6) | `evidence/supplementary_material.zip` (copies of the files above) | `README.txt` inside the archive | `python supplementary_analyses.py --package-only` |
 | Sensitivity, normalisation equivalence, regret decomposition (R1.7, R2.4) | `evidence/usefulness_followup/table_sensitivity.tex`, `e3_*.csv` | same | same |
 | Estimand alignment | `evidence/usefulness_followup/estimand_gap*.csv` | `usefulness/oracle_alignment.py` docstring | requires the raw archive |
 | Confirmatory contrasts | `evidence/usefulness_followup/confirmatory_contrasts.csv` | `usefulness/PROTOCOL_CONFIRMATORY.md` | `python usefulness/confirmatory.py` |
@@ -203,11 +212,12 @@ All paths are relative to this folder.
   decisions, real-world recourse or post-selection coverage, and Venn–Abers
   widths are not treated as coverage intervals.
 * **Model-family check.** One dataset per task; descriptive only.
-* **Code provenance.** The CE 1.1.1 units were generated from this working
-  tree on top of commit `203927e`, before the CE 1.1.1 adaptations were
-  committed (conjunction ranking, version-aware oracle alignment, output
-  paths). Each unit records its configuration and software versions but not
-  a commit hash. Record the release commit when this artifact is committed.
+* **Code provenance.** The CE 1.1.1 units were generated from the working
+  tree on top of commit `203927e`; the CE 1.1.1 adaptations used for that run
+  (conjunction ranking, version-aware oracle alignment, output paths) were
+  committed afterwards in `8775ee8`. Each unit records its configuration and
+  software versions but not a commit hash. The release tag
+  `when-explanations-compete-v1.0` identifies the published state.
 
 ## CE versions
 
@@ -294,8 +304,9 @@ Read the files in `evidence/` (CSV, JSON, LaTeX), the result notes
 
 ### 2. Regenerate tables and analyses from saved candidate records
 
-Obtain `wec-raw-results.tar.gz` (146 MB; see `evidence/raw_results_archive.json`
-for its SHA-256 and per-file hashes) and restore it:
+Download [`wec-raw-results.tar.gz`](https://github.com/kristinebergs/calibrated-explanations-studies/releases/download/when-explanations-compete-v1.0/wec-raw-results.tar.gz)
+(146 MB, SHA-256 `b87bf5ea1cc78f2df5f4be65653c1c3dc23341fb353d04fb81c026d235c798e3`;
+`evidence/raw_results_archive.json` lists per-file hashes) and restore it:
 
 ```bash
 python package_raw_results.py --verify /path/to/wec-raw-results.tar.gz
@@ -306,13 +317,15 @@ python usefulness/usefulness_experiment.py --analyze
 python usefulness/purpose_analysis.py                            # about 4 min
 python usefulness/make_tables.py
 python usefulness/confirmatory.py
+python supplementary_analyses.py --package                       # R2.3/R2.6 and the supplement zip
 python delta_clue/summarize_delta_clue.py                         # needs only the tracked CSVs
 python -m unittest discover -s tests
 ```
 
 This regeneration was verified: all 61 published CE 1.1.1 evidence files
 were reproduced byte for byte. The only exception is the `generated`
-timestamp in `evidence/all/run_manifest.json`. The archive contains Python
+timestamp in `evidence/all/run_manifest.json`. The supplementary analyses
+in `evidence/supplement/` were added later from the same saved records. The archive contains Python
 pickles, so load only a hash-verified copy.
 
 The CE 0.11.3 raw records are a separate archive described by
@@ -351,7 +364,7 @@ python usefulness/oracle_alignment.py --replicates 1000-1009 --cal-sizes 100
 | Item | Value |
 | --- | --- |
 | Benchmark | 41 datasets (5 binary, 12 multiclass, 24 regression); 100 test cases; calibration pool 500; calibration sizes 100/300/500 (subsample seed = split seed + size); seeds 42/123/2024; `n_top_features=5`, `max_rule_size=2`, conjunction candidates ranked by abs(Δp) (`rnk_metric="feature_weight"`); random forest (scikit-learn defaults, `random_state=seed`); plain-regression difficulty from forest variance (kNN, k = 25, for the matched check); thresholds at the 25/50/75th percentiles of non-test targets; plain-regression intervals at the 5th/95th percentiles |
-| Table 7 statistics | tie tolerance 1e-12 + 1e-9·abs(max score); dataset bootstrap with 2,000 draws, seed 1729 |
+| Table 7 statistics | tie tolerance: a score is optimal if abs(S − S_max) ≤ max(1e-12, 1e-9·abs(S_max)) (`math.isclose`); dataset bootstrap with 2,000 draws, seed 1729 |
 | Synthetic studies | replicates 0–19 (seeds 5000–5019, calibration 100 and 500) and 1000–1009 (seeds 6000–6009, calibration 100); 1,000 training, 500 calibration-pool and 100 test observations; replicate bootstrap with 10,000 draws, seed 2027 |
 | Units | 381 benchmark and 50 synthetic. Each stores its configuration, software versions and SHA-256 split fingerprints |
 
@@ -364,8 +377,12 @@ python usefulness/oracle_alignment.py --replicates 1000-1009 --cal-sizes 100
   * Plain regression min-max scales predictions and conformal widths over
     the *eligible* candidates. A constant coordinate becomes 0.
 * **Tie-aware disagreement.** Two policies disagree when their sets of
-  optimal candidates are disjoint. Ties are kept as sets; the smallest
-  candidate index is used only when one record must be shown.
+  optimal candidates are disjoint. A candidate is optimal if its score is
+  within max(1e-12, 1e-9·abs(S_max)) of the maximum. Ties are kept as sets;
+  the smallest candidate index is used only when one record must be shown.
+  The supplementary top-1 rate (R2.6) instead takes the smallest index among
+  exact maxima. The synthetic selectors return the smallest index within
+  1e-12 + 1e-9·abs(best) of the best score.
 * **Aggregation.** Case rates are averaged over thresholds within a dataset,
   then equally over datasets. The "all task settings" row resamples datasets
   as clusters, because plain and thresholded regression share datasets.
@@ -402,10 +419,11 @@ python usefulness/oracle_alignment.py --replicates 1000-1009 --cal-sizes 100
 | `feature_semantics.py` | Documented immutable features |
 | `ce_categorical_defect.py` | Scope of the CE 0.11.3 defect (fixed in CE 1.1.1) |
 | `compare_ce_versions.py` | Headline results under two CE versions |
+| `supplementary_analyses.py` | R2.6 top-1 disagreement, R2.3 random-selection reliability bins, supplement zip |
 | `package_raw_results.py` | Builds and verifies the raw-records archive |
 | `usefulness/` | Synthetic studies: protocols, code, results notes |
 | `delta_clue/`, `common_delta_clue.py` | Archived δ-CLUE outputs, summary script, later method revision |
-| `evidence/` | Published results |
+| `evidence/` | Published results; `evidence/supplement/` and `supplementary_material.zip` hold the supplementary analyses and archive |
 | `tests/` | 33 focused tests (synthetic checks, never empirical results) |
 | `requirements-lock.txt`, `environment.yml` | Exact environment |
 | `results/` | Raw units and logs; ignored by Git and distributed as the archive |
